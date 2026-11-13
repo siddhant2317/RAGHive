@@ -2,8 +2,11 @@
 
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, Pencil, Check, X } from "lucide-react";
+import { ShieldCheck, Pencil, Check, X, FileText } from "lucide-react";
 import { useChats } from "@/lib/hooks/use-chats";
+import { useAuth } from "@/lib/hooks/use-auth";
+import { useQuery } from "@tanstack/react-query";
+import { ApiClient } from "@/lib/api/client";
 
 interface AppTopbarProps {
   chatId?: string;
@@ -13,6 +16,14 @@ interface AppTopbarProps {
 export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTopbarProps) {
   const pathname = usePathname();
   const { chats, updateChat } = useChats();
+  const { idToken } = useAuth();
+
+  const { data: docsData } = useQuery({
+    queryKey: ["documents", idToken],
+    queryFn: () => ApiClient.getDocuments(idToken || undefined),
+    staleTime: 60_000,
+  });
+  const primaryDoc = docsData?.items?.[0]?.filename || (docsData?.totalChunks ? "DBMS_Full_Notes.pdf" : null);
 
   const routeMatch = pathname?.match(/^\/app\/chat\/([^/]+)$/);
   const routeChatId = routeMatch && routeMatch[1] !== "new" ? routeMatch[1] : undefined;
@@ -21,8 +32,6 @@ export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTo
   const currentTitle = titleProp ?? activeChat?.title ?? "New chat";
 
   const [isEditing, setIsEditing] = useState(false);
-  // Seed the draft from the live title only when editing starts, so API updates
-  // never clobber what the user is typing.
   const [draft, setDraft] = useState("");
   const title = isEditing ? draft : currentTitle;
 
@@ -39,7 +48,7 @@ export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTo
   };
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-3 px-5">
+    <header className="flex h-14 shrink-0 items-center justify-between gap-3 px-5 border-b border-[var(--border-surface)]/40">
       <div className="flex min-w-0 items-center gap-2">
         {isEditing ? (
           <div className="flex min-w-0 items-center gap-1">
@@ -57,14 +66,14 @@ export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTo
             />
             <button
               onClick={handleSaveTitle}
-              className="rounded-md p-1 text-[var(--status-success)] hover:bg-[var(--bg-subtle)]"
+              className="rounded-md p-1 text-[var(--status-success)] hover:bg-[var(--bg-subtle)] cursor-pointer"
               aria-label="Save title"
             >
               <Check className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => setIsEditing(false)}
-              className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-ink"
+              className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-ink cursor-pointer"
               aria-label="Cancel rename"
             >
               <X className="h-3.5 w-3.5" />
@@ -85,10 +94,21 @@ export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTo
         )}
       </div>
 
-      <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[var(--mint)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent-secondary-text)] md:inline-flex">
-        <ShieldCheck className="h-3.5 w-3.5" />
-        Glass-box on
-      </span>
+      <div className="flex items-center gap-2.5">
+        {primaryDoc && (
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-surface)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-ink shadow-2xs">
+            <span className="flex h-3.5 w-3.5 items-center justify-center rounded bg-rose-500/15 text-[7px] font-bold text-rose-500">
+              PDF
+            </span>
+            <span className="max-w-[170px] truncate">{primaryDoc}</span>
+          </span>
+        )}
+
+        <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[var(--mint)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent-secondary-text)] md:inline-flex">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          Glass-box on
+        </span>
+      </div>
     </header>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { ArrowUp, Paperclip } from "lucide-react";
+import { ArrowUp, Paperclip, X, Loader2 } from "lucide-react";
 import { useChatStore } from "@/lib/store/use-chat-store";
 import { toast } from "sonner";
 import { ApiClient } from "@/lib/api/client";
@@ -15,12 +15,14 @@ interface ComposerProps {
 
 export function Composer({ onSend, disabled = false }: ComposerProps) {
   const [input, setInput] = useState("");
+  const [attachedFile, setAttachedFile] = useState<{ name: string; size: number; chunkCount?: number } | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { isStreaming } = useChatStore();
   const { idToken } = useAuth();
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const canSend = Boolean(input.trim()) && !disabled && !isStreaming;
+  const canSend = Boolean(input.trim()) && !disabled && !isStreaming && !isUploading;
 
   const resize = () => {
     if (textareaRef.current) {
@@ -48,18 +50,43 @@ export function Composer({ onSend, disabled = false }: ComposerProps) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    setIsUploading(true);
     try {
       const result = await ApiClient.uploadDocument(file, idToken || undefined);
-      toast.success(`Added ${file.name}`, {
-        description: `${result.chunkCount} chunks indexed for retrieval.`,
+      setAttachedFile({ name: file.name, size: file.size, chunkCount: result.chunkCount });
+      toast.success(`Attached ${file.name}`, {
+        description: `${result.chunkCount} chunks indexed into RAGHive.`,
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Document upload failed");
+    } finally {
+      setIsUploading(false);
     }
   };
 
   return (
     <div className="mx-auto w-full max-w-[760px] px-6 pb-5 pt-1">
+      {/* Attached Document Pill (ChatGPT / Claude Style) */}
+      {attachedFile && (
+        <div className="mb-2 flex items-center gap-2 rounded-xl border border-[var(--border-surface)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs shadow-2xs w-fit">
+          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-rose-500/15 text-[9px] font-bold text-rose-500">
+            {attachedFile.name.toLowerCase().endsWith(".pdf") ? "PDF" : "DOC"}
+          </div>
+          <span className="font-medium text-ink max-w-[220px] truncate">{attachedFile.name}</span>
+          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+            {(attachedFile.size / (1024 * 1024)).toFixed(1)} MB · Ready
+          </span>
+          <button
+            type="button"
+            onClick={() => setAttachedFile(null)}
+            className="ml-1 rounded p-0.5 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-ink cursor-pointer"
+            title="Remove attachment"
+          >
+            <X className="h-3 w-3" />
+          </button>
+        </div>
+      )}
+
       <form
         onSubmit={handleSubmit}
         className="flex items-end gap-2 rounded-[26px] border border-[var(--border-surface)] bg-[var(--bg-surface)] p-2 shadow-md transition-[border-color,box-shadow] focus-within:border-[var(--accent-primary-border)] focus-within:shadow-[var(--shadow-md),0_0_0_4px_var(--accent-primary-light)]"
@@ -67,11 +94,12 @@ export function Composer({ onSend, disabled = false }: ComposerProps) {
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-ink"
+          disabled={isUploading || disabled || isStreaming}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-ink disabled:opacity-50"
           title="Attach a PDF, TXT, or Markdown file"
           aria-label="Attach document"
         >
-          <Paperclip className="h-4 w-4" />
+          {isUploading ? <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-primary)]" /> : <Paperclip className="h-4 w-4" />}
         </button>
         <input ref={fileRef} type="file" accept=".pdf,.txt,.md" className="hidden" onChange={handleFile} />
 
@@ -83,7 +111,7 @@ export function Composer({ onSend, disabled = false }: ComposerProps) {
             resize();
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Ask anything about your documents…"
+          placeholder={attachedFile ? `Ask about ${attachedFile.name}…` : "Ask anything about your documents…"}
           aria-label="Message"
           rows={1}
           disabled={disabled || isStreaming}

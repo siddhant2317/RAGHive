@@ -255,6 +255,22 @@ def record_document(db: Session, user_id: str, filename: str, chunk_count: int) 
     return row
 
 
+def list_documents(db: Session, user_id: Optional[str] = None) -> list[dict[str, Any]]:
+    stmt = select(DocumentRow).order_by(DocumentRow.created_at.desc())
+    if user_id:
+        stmt = stmt.where(DocumentRow.user_id == user_id)
+    rows = db.scalars(stmt).all()
+    return [
+        {
+            "id": r.id,
+            "filename": r.filename,
+            "chunkCount": r.chunk_count,
+            "createdAt": _iso(r.created_at),
+        }
+        for r in rows
+    ]
+
+
 def update_profile(db: Session, row: UserRow, display_name: str) -> UserRow:
     row.display_name = display_name
     db.commit()

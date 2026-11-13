@@ -304,6 +304,30 @@ export class ApiClient {
     return res.json();
   }
 
+  static async getDocuments(
+    token?: string
+  ): Promise<{ items: Array<{ id: string; filename: string; chunkCount: number; createdAt: string }>; totalChunks: number }> {
+    if (USE_MOCK_API) {
+      await delay(300);
+      return {
+        items: [
+          {
+            id: "doc_mock_1",
+            filename: "DBMS_Full_Notes.pdf",
+            chunkCount: 394,
+            createdAt: new Date().toISOString(),
+          },
+        ],
+        totalChunks: 394,
+      };
+    }
+    const res = await fetch(`${BASE_URL}/api/v1/documents`, {
+      headers: await this.getHeaders(token),
+    });
+    if (!res.ok) throw new Error("Failed to fetch documents");
+    return res.json();
+  }
+
   static async uploadDocument(file: File, token?: string): Promise<{ filename: string; chunkCount: number }> {
     if (USE_MOCK_API) {
       await delay(400);

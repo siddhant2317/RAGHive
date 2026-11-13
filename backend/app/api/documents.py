@@ -13,6 +13,18 @@ from app.services.vectorstore import collection_count
 router = APIRouter()
 
 
+@router.get("/documents")
+def list_documents(
+    user: UserRow = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    items = crud.list_documents(db, user.id)
+    return {
+        "items": items,
+        "totalChunks": collection_count(),
+    }
+
+
 @router.post("/documents")
 async def upload_document(
     file: UploadFile = File(...),
