@@ -447,9 +447,100 @@ def save_upload(filename: str, data: bytes) -> Path:
     return path
 
 
-def ingest_file(filename: str, data: bytes) -> int:
+class IngestResult(dict):
+    """Ingestion summary metadata. Compatible with dict, JSON serialization, and integer casting."""
+
+    @property
+    def chunk_count(self) -> int:
+        return int(self.get("chunkCount", 0))
+
+    def __int__(self) -> int:
+        return self.chunk_count
+
+    def __index__(self) -> int:
+        return self.chunk_count
+
+
+def get_active_parser_name() -> str:
+    """Determine whether IBM Docling or PyMuPDF is the active document parser.
+
+    Rules:
+      - If PARSER_MODE == "pymupdf": returns "pymupdf"
+      - If PARSER_MODE == "docling": returns "docling" (if installed, else "pymupdf")
+      - If PARSER_MODE == "auto": returns "docling" ONLY IF vLLM is running AND docling is installed;
+        otherwise falls back to "pymupdf".
+    """
+    settings = get_settings()
+    mode = getattr(settings, "parser_mode", "auto")
+    if mode == "pymupdf":
+        return "pymupdf"
+
+    from app.services.docling_parser import is_docling_available
+
+    docling_ok = is_docling_available()
+    if mode == "docling":
+        if docling_ok:
+            return "docling"
+        logger.warning("[parser] PARSER_MODE=docling requested but docling is not installed. Falling back to PyMuPDF.")
+        return "pymupdf"
+
+    # auto mode: check if dedicated/local vLLM is running AND docling is available
+    from app.services.llm import is_vllm_running
+
+    if is_vllm_running() and docling_ok:
+        return "docling"
+    return "pymupdf"
+
+
+def ingest_file(filename: str, data: bytes) -> IngestResult:
     lower = filename.lower()
     if lower.endswith(".pdf"):
-        return ingest_pdf_bytes(data, filename)
+        parser_name = get_active_parser_name()
+        if parser_name == "docling":
+            try:
+                from app.services.docling_parser import ingest_pdf_with_docling
+
+                count, tables, charts = ingest_pdf_with_docling(data, filename)
+                logger.info(
+                    "[ingest] Ingested %s with IBM Docling: %d chunks, %d tables, %d charts",
+                    filename,
+                    count,
+                    tables,
+                    charts,
+                )
+                return IngestResult(
+                    chunkCount=count,
+                    parserUsed="docling (TableFormer + VLM)",
+                    tablesCount=tables,
+                    chartsCount=charts,
+                )
+            except Exception as exc:
+                logger.warning(
+                    "[ingest] Docling parsing failed for %s (%s). Gracefully falling back to PyMuPDF.",
+                    filename,
+                    exc,
+                )
+                count = ingest_pdf_bytes(data, filename)
+                return IngestResult(
+                    chunkCount=count,
+                    parserUsed="pymupdf (fallback)",
+                    tablesCount=0,
+                    chartsCount=0,
+                )
+        else:
+            count = ingest_pdf_bytes(data, filename)
+            return IngestResult(
+                chunkCount=count,
+                parserUsed="pymupdf",
+                tablesCount=0,
+                chartsCount=0,
+            )
+
     text = data.decode("utf-8", errors="ignore")
-    return ingest_plaintext(text, filename)
+    count = ingest_plaintext(text, filename)
+    return IngestResult(
+        chunkCount=count,
+        parserUsed="plaintext",
+        tablesCount=0,
+        chartsCount=0,
+    )

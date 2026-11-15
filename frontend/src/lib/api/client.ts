@@ -1,7 +1,7 @@
 import { USE_MOCK_API } from "./mock/mock-mode";
 import { MOCK_CHATS, MOCK_MESSAGES_MAP } from "./mock/mock-chats";
 import { MOCK_TRACE_INCEPTION, MOCK_TRACE_RETRY, MOCK_TRACE_MEDIUM } from "./mock/mock-trace";
-import { ChatSummary, Message, ReasoningTrace, UserPreferences, UserProfile, StreamEvent } from "./types";
+import { ChatSummary, Message, ReasoningTrace, UserPreferences, UserProfile, StreamEvent, UploadDocumentResponse } from "./types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 
@@ -328,10 +328,10 @@ export class ApiClient {
     return res.json();
   }
 
-  static async uploadDocument(file: File, token?: string): Promise<{ filename: string; chunkCount: number }> {
+  static async uploadDocument(file: File, token?: string): Promise<UploadDocumentResponse> {
     if (USE_MOCK_API) {
       await delay(400);
-      return { filename: file.name, chunkCount: 8 };
+      return { filename: file.name, chunkCount: 8, collectionSize: 402, parserUsed: "docling (TableFormer + VLM)", tablesCount: 2, chartsCount: 1 };
     }
     const headers: Record<string, string> = {};
     if (token) headers["Authorization"] = `Bearer ${token}`;

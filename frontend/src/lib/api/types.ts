@@ -57,10 +57,34 @@ export interface QATrace {
   faithfulnessTier?: ConfidenceLevel;
 }
 
+export interface GuardrailInputTrace {
+  passed: boolean;
+  injection_detected: boolean;
+  pii_detected: string[];
+  sanitized_query?: string;
+  reason: string;
+  risk_score: number;
+  engine: string;
+}
+
+export interface GuardrailOutputTrace {
+  passed: boolean;
+  prompt_leakage: boolean;
+  pii_exfiltration: string[];
+  reason: string;
+  engine: string;
+}
+
+export interface GuardrailsTrace {
+  input: GuardrailInputTrace | null;
+  output: GuardrailOutputTrace | null;
+}
+
 export interface ReasoningTrace {
   planner: PlannerTrace | null;
   extractor: ExtractorTrace | null;
   qa: QATrace | null;
+  guardrails?: GuardrailsTrace;
 }
 
 export interface StreamEvent {
@@ -71,6 +95,7 @@ export interface StreamEvent {
     | "extractor_result"
     | "token"
     | "qa_result"
+    | "guardrail_check"
     | "awaiting_human_input"
     | "done"
     | "error";
@@ -115,4 +140,13 @@ export interface UserPreferences {
   alwaysShowTrace?: boolean;
   verificationStrictness?: "standard" | "thorough";
   showHeatmapsByDefault?: boolean;
+}
+
+export interface UploadDocumentResponse {
+  filename: string;
+  chunkCount: number;
+  collectionSize: number;
+  parserUsed?: string;
+  tablesCount?: number;
+  chartsCount?: number;
 }

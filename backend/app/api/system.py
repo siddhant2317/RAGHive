@@ -9,8 +9,10 @@ from app.deps import get_current_user
 from app.db.models import UserRow
 from app.models.schemas import AuthSessionBody, UserProfile
 from app.db import crud
+from app.services.docling_parser import is_docling_available
 from app.services.embeddings import embedding_backend
-from app.services.llm import llm_available
+from app.services.ingest import get_active_parser_name
+from app.services.llm import llm_available, vlm_available
 from app.services.reranker import reranker_backend
 from app.services.vectorstore import collection_count
 
@@ -24,10 +26,14 @@ def health():
         "status": "ok",
         "mode": settings.raghive_mode,
         "llm": llm_available(),
+        "vlm": vlm_available(),
+        "documentParser": get_active_parser_name(),
+        "doclingInstalled": is_docling_available(),
         "embeddings": embedding_backend(),
         "reranker": reranker_backend(),
         "chromaChunks": collection_count(),
         "genModel": settings.gen_model_name,
+        "vlmModel": settings.vlm_model_name,
         "inferenceUrl": settings.local_inference_url,
     }
 

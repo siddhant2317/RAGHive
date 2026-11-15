@@ -198,11 +198,14 @@ def qa_trace_json(state: GraphState) -> dict[str, Any]:
 
 
 def reasoning_trace_json(state: GraphState) -> dict[str, Any]:
-    return {
+    trace: dict[str, Any] = {
         "planner": planner_trace_json(state) if state.get("plan") is not None else None,
         "extractor": extractor_trace_json(state) if (state.get("extractor_trace") or {}).get("subQueries") else None,
         "qa": qa_trace_json(state) if state.get("qa_trace") else None,
     }
+    if state.get("guardrails"):
+        trace["guardrails"] = state["guardrails"]
+    return trace
 
 
 def dump_state(state: GraphState) -> dict[str, Any]:

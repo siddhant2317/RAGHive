@@ -5,6 +5,7 @@ import { ReasoningTrace } from "@/lib/api/types";
 import { PlannerTraceSection } from "./planner-trace-section";
 import { ExtractorTraceSection } from "./extractor-trace-section";
 import { QATraceSection } from "./qa-trace-section";
+import { GuardrailsTraceSection } from "./guardrails-trace-section";
 import { useUIStore } from "@/lib/store/use-ui-store";
 import { useChatStore } from "@/lib/store/use-chat-store";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
@@ -81,14 +82,14 @@ export function TracePanel({ trace, isLoading = false }: TracePanelProps) {
 
         <div className="shrink-0 px-4 pb-3">
           <Tabs value={activeTraceTab} onValueChange={(v) => setActiveTraceTab(v as typeof activeTraceTab)}>
-            <TabsList className="grid h-9 w-full grid-cols-4 gap-1 rounded-full bg-[var(--bg-subtle)] p-1">
-              {(["all", "planner", "extractor", "qa"] as const).map((tab) => (
+            <TabsList className="grid h-9 w-full grid-cols-5 gap-1 rounded-full bg-[var(--bg-subtle)] p-1">
+              {(["all", "planner", "extractor", "qa", "guardrails"] as const).map((tab) => (
                 <TabsTrigger
                   key={tab}
                   value={tab}
                   className="rounded-full text-[12px] text-[var(--text-muted)] data-[state=active]:bg-[var(--bg-surface)] data-[state=active]:text-ink data-[state=active]:shadow-xs"
                 >
-                  {tab === "all" ? "All" : STAGES.find((s) => s.key === tab)!.short}
+                  {tab === "all" ? "All" : STAGES.find((s) => s.key === tab)?.short ?? tab}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -120,6 +121,9 @@ export function TracePanel({ trace, isLoading = false }: TracePanelProps) {
 
             {trace && (activeTraceTab === "all" || activeTraceTab === "qa") &&
               (trace.qa ? <QATraceSection trace={trace.qa} /> : <StageNotRun label="QA" />)}
+
+            {trace && (activeTraceTab === "all" || activeTraceTab === "guardrails") &&
+              (trace.guardrails ? <GuardrailsTraceSection trace={trace.guardrails} /> : <StageNotRun label="Guardrails" />)}
           </div>
         )}
       </aside>

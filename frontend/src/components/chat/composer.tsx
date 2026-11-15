@@ -15,7 +15,14 @@ interface ComposerProps {
 
 export function Composer({ onSend, disabled = false }: ComposerProps) {
   const [input, setInput] = useState("");
-  const [attachedFile, setAttachedFile] = useState<{ name: string; size: number; chunkCount?: number } | null>(null);
+  const [attachedFile, setAttachedFile] = useState<{
+    name: string;
+    size: number;
+    chunkCount?: number;
+    parserUsed?: string;
+    tablesCount?: number;
+    chartsCount?: number;
+  } | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { isStreaming } = useChatStore();
@@ -53,9 +60,24 @@ export function Composer({ onSend, disabled = false }: ComposerProps) {
     setIsUploading(true);
     try {
       const result = await ApiClient.uploadDocument(file, idToken || undefined);
-      setAttachedFile({ name: file.name, size: file.size, chunkCount: result.chunkCount });
+      setAttachedFile({
+        name: file.name,
+        size: file.size,
+        chunkCount: result.chunkCount,
+        parserUsed: result.parserUsed,
+        tablesCount: result.tablesCount,
+        chartsCount: result.chartsCount,
+      });
+      const extraDetails = [
+        result.tablesCount ? `${result.tablesCount} tables` : null,
+        result.chartsCount ? `${result.chartsCount} charts` : null,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      const parserLabel = result.parserUsed ? ` via ${result.parserUsed}` : "";
+
       toast.success(`Attached ${file.name}`, {
-        description: `${result.chunkCount} chunks indexed into RAGHive.`,
+        description: `${result.chunkCount} chunks indexed${extraDetails ? ` (${extraDetails})` : ""}${parserLabel}.`,
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Document upload failed");
@@ -75,6 +97,7 @@ export function Composer({ onSend, disabled = false }: ComposerProps) {
           <span className="font-medium text-ink max-w-[220px] truncate">{attachedFile.name}</span>
           <span className="font-mono text-[10px] text-[var(--text-muted)]">
             {(attachedFile.size / (1024 * 1024)).toFixed(1)} MB · Ready
+            {attachedFile.parserUsed?.includes("docling") ? " (Docling VLM)" : ""}
           </span>
           <button
             type="button"

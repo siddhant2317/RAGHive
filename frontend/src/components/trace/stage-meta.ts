@@ -1,6 +1,6 @@
-import { Compass, Filter, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Compass, Filter, ShieldCheck, ShieldAlert, type LucideIcon } from "lucide-react";
 
-export type StageKey = "planner" | "extractor" | "qa";
+export type StageKey = "planner" | "extractor" | "qa" | "guardrails";
 
 export interface StageMeta {
   key: StageKey;
@@ -37,5 +37,13 @@ export const STAGES: StageMeta[] = [
     icon: ShieldCheck,
     tile: "bg-[var(--cream)] text-[var(--cream-text)]",
     dot: "bg-[#f0b45e]",
+  },
+  {
+    key: "guardrails",
+    label: "Guardrails",
+    short: "Guard",
+    icon: ShieldAlert,
+    tile: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    dot: "bg-emerald-500",
   },
 ];

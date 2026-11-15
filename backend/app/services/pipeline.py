@@ -214,6 +214,20 @@ async def stream_from_qa(state: GraphState) -> AsyncIterator[Event]:
     yield {"type": "agent_status", "agent": "qa", "status": "done"}
     yield {"type": "qa_result", "data": qa_trace_json(state)}
 
+    # Output Guardrail Evaluation (Prompt leakage & PII exfiltration check)
+    from app.services.guardrails import evaluate_output_guardrail
+
+    output_guard = evaluate_output_guardrail(answer, user_query=state.get("original_question") or "")
+    if "guardrails" not in state or not isinstance(state["guardrails"], dict):
+        state["guardrails"] = {}
+    state["guardrails"]["output"] = output_guard
+    yield {"type": "guardrail_check", "stage": "output", "data": output_guard}
+
+    if not output_guard.get("passed", True):
+        redacted_answer = output_guard.get("sanitized_answer") or "⚠️ [Response Redacted: Output security policy violation]"
+        state["answer"] = redacted_answer
+        answer = redacted_answer
+
     trace_json = reasoning_trace_json(state)
     dumped_state = dump_state(state)
 
@@ -283,8 +297,46 @@ async def run_query_stream(question: str, strictness: str) -> AsyncIterator[Even
         yield completed_payload
         return
 
-    # Normal pipeline execution
-    state = empty_state(question, strictness)
+    # -----------------------------------------------------------------------
+    # Input Guardrail Evaluation (Model-Based vLLM / Groq with heuristic shield)
+    # -----------------------------------------------------------------------
+    from app.services.guardrails import evaluate_input_guardrail
+
+    input_guard = evaluate_input_guardrail(question)
+    yield {"type": "guardrail_check", "stage": "input", "data": input_guard}
+
+    if not input_guard.get("passed", True):
+        # Adversarial Prompt Injection / Security Violation Intercepted
+        refusal_msg = (
+            f"🛡️ **Security Guardrail Triggered**\n\n"
+            f"Your request was flagged by RAGHive's Model-Based Safety Guardrails: **{input_guard.get('reason', 'Security policy violation')}**.\n\n"
+            "Please reformulate your inquiry adhering to technical query guidelines."
+        )
+        yield {"type": "agent_status", "agent": "guardrail", "status": "blocked", "reason": input_guard.get("reason")}
+        yield {"type": "agent_status", "agent": "qa", "status": "started"}
+        for word in refusal_msg.split(" "):
+            yield {"type": "token", "data": word + " "}
+            await asyncio.sleep(0.01)
+        yield {"type": "agent_status", "agent": "qa", "status": "done"}
+
+        blocked_state = empty_state(question, strictness)
+        blocked_state["answer"] = refusal_msg
+        blocked_state["guardrails"] = {
+            "input": input_guard,
+            "output": {"passed": True, "prompt_leakage": False, "reason": "Query intercepted at input layer."},
+        }
+        trace = {
+            "qa": {"answer": refusal_msg, "faithfulnessScore": 1.0, "faithfulnessTier": "HIGH", "citations": []},
+            "planner": {"steps": [], "confidence": 0.0, "confidenceLevel": "LOW", "verificationChecks": {}},
+            "guardrails": blocked_state["guardrails"],
+        }
+        yield {"type": "completed", "state": dump_state(blocked_state), "trace": trace}
+        return
+
+    # Normal pipeline execution (using sanitized query if PII was masked)
+    effective_question = input_guard.get("sanitized_query") or question
+    state = empty_state(effective_question, strictness)
+    state["guardrails"] = {"input": input_guard}
     async for event in stream_from_planner(state):
         yield event
 

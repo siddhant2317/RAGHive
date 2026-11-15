@@ -43,6 +43,7 @@ class GraphState(TypedDict, total=False):
     answer: str
     qa_trace: dict[str, Any]
     qa_valid: bool
+    guardrails: dict[str, Any]
     history: list[dict[str, Any]]
 
 
@@ -72,5 +73,6 @@ def empty_state(original_question: str, strictness: str = "standard") -> GraphSt
         "answer": "",
         "qa_trace": {},
         "qa_valid": False,
+        "guardrails": {},
         "history": [],
     }

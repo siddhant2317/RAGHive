@@ -6,7 +6,7 @@ export type StrictnessLevel = "standard" | "thorough";
 interface UIState {
   sidebarOpen: boolean;
   tracePanelOpen: boolean;
-  activeTraceTab: "planner" | "extractor" | "qa" | "all";
+  activeTraceTab: "planner" | "extractor" | "qa" | "guardrails" | "all";
   density: "comfortable" | "compact";
   alwaysShowTrace: boolean;
   verificationStrictness: StrictnessLevel;
@@ -16,7 +16,7 @@ interface UIState {
   setSidebarOpen: (open: boolean) => void;
   toggleTracePanel: () => void;
   setTracePanelOpen: (open: boolean) => void;
-  setActiveTraceTab: (tab: "planner" | "extractor" | "qa" | "all") => void;
+  setActiveTraceTab: (tab: "planner" | "extractor" | "qa" | "guardrails" | "all") => void;
   setDensity: (density: "comfortable" | "compact") => void;
   setAlwaysShowTrace: (val: boolean) => void;
   setVerificationStrictness: (val: StrictnessLevel) => void;

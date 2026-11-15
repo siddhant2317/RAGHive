@@ -37,12 +37,16 @@ async def upload_document(
     filename = file.filename or "upload.txt"
     save_upload(filename, data)
     try:
-        n = ingest_file(filename, data)
+        res = ingest_file(filename, data)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    crud.record_document(db, user.id, filename, n)
+    chunk_count = int(res)
+    crud.record_document(db, user.id, filename, chunk_count)
     return {
         "filename": filename,
-        "chunkCount": n,
+        "chunkCount": chunk_count,
         "collectionSize": collection_count(),
+        "parserUsed": res.get("parserUsed", "pymupdf"),
+        "tablesCount": res.get("tablesCount", 0),
+        "chartsCount": res.get("chartsCount", 0),
     }

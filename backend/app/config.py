@@ -27,6 +27,15 @@ class Settings(BaseSettings):
     gen_model_name: str = "Qwen/Qwen2.5-32B-Instruct"
     xai_model_name: str = "Qwen/Qwen2.5-0.5B-Instruct"
 
+    # --- Parser & Multimodal VLM ---
+    parser_mode: Literal["auto", "docling", "pymupdf"] = "auto"
+    docling_table_mode: Literal["accurate", "fast"] = "accurate"
+    docling_extract_charts: bool = True
+    docling_do_ocr: bool = False
+    vlm_inference_url: str = ""
+    vlm_api_key: str = ""
+    vlm_model_name: str = "Qwen/Qwen2.5-VL-7B-Instruct"
+
     embedding_model: str = "BAAI/bge-m3"
     reranker_model: str = "BAAI/bge-reranker-v2-gemma"
     chroma_path: str = str(ROOT_DIR / "data" / "chroma")
@@ -40,6 +49,14 @@ class Settings(BaseSettings):
 
     database_url: str = f"sqlite:///{(ROOT_DIR / 'data' / 'raghive.db').as_posix()}"
     upload_dir: str = str(ROOT_DIR / "data" / "uploads")
+
+    @property
+    def effective_vlm_url(self) -> str:
+        return self.vlm_inference_url.strip() if self.vlm_inference_url.strip() else self.local_inference_url
+
+    @property
+    def effective_vlm_api_key(self) -> str:
+        return self.vlm_api_key.strip() if self.vlm_api_key.strip() else self.local_api_key
 
     @property
     def cors_origin_list(self) -> list[str]:

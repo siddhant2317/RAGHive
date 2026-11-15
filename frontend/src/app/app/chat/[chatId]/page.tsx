@@ -15,7 +15,7 @@ import { ApiClient } from "@/lib/api/client";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { PageTransition } from "@/components/shared/page-transition";
 import { toast } from "sonner";
-import { Message, PlannerTrace, ReasoningTrace, StreamEvent } from "@/lib/api/types";
+import { Message, PlannerTrace, ReasoningTrace, StreamEvent, GuardrailsTrace } from "@/lib/api/types";
 
 interface ChatDetailCache {
   chat: unknown;
@@ -96,6 +96,19 @@ export default function ChatPage({ params }: { params: Promise<{ chatId: string 
         liveTrace.qa = event.data as ReasoningTrace["qa"];
         currentStore.setActiveTrace({ ...liveTrace });
         break;
+      case "guardrail_check": {
+        const gdata = (event.data ?? {}) as { stage?: string; data?: unknown };
+        if (!liveTrace.guardrails) {
+          liveTrace.guardrails = { input: null, output: null };
+        }
+        if (gdata.stage === "input") {
+          liveTrace.guardrails.input = gdata.data as GuardrailsTrace["input"];
+        } else if (gdata.stage === "output") {
+          liveTrace.guardrails.output = gdata.data as GuardrailsTrace["output"];
+        }
+        currentStore.setActiveTrace({ ...liveTrace });
+        break;
+      }
       case "token":
         currentStore.appendStreamingAnswerText(String(event.data ?? ""));
         break;
@@ -160,7 +173,7 @@ export default function ChatPage({ params }: { params: Promise<{ chatId: string 
     });
 
     try {
-      const liveTrace: ReasoningTrace = { planner: null, extractor: null, qa: null };
+      const liveTrace: ReasoningTrace = { planner: null, extractor: null, qa: null, guardrails: { input: null, output: null } };
       await ApiClient.sendQueryStream(
         chatId,
         content,
@@ -190,7 +203,7 @@ export default function ChatPage({ params }: { params: Promise<{ chatId: string 
     store.setHitl({ pending: false });
 
     try {
-      const liveTrace: ReasoningTrace = { planner: store.hitlPlan, extractor: null, qa: null };
+      const liveTrace: ReasoningTrace = { planner: store.hitlPlan, extractor: null, qa: null, guardrails: { input: null, output: null } };
       await ApiClient.resumeQueryStream(
         chatId,
         messageId,
