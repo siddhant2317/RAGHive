@@ -1,0 +1,39 @@
+{
+  "dataset": "yixuantt/MultiHopRAG",
+  "sample_count": 50,
+  "retrieval_evaluation": {
+    "context_recall": 0.78,
+    "context_precision": 1.0,
+    "engine": "lexical-fallback",
+    "gold_source_hit_rate": 1.0,
+    "native_hit_rate": 1.0,
+    "native_mrr": 1.0,
+    "native_context_precision": 1.0
+  },
+  "generation_evaluation": {
+    "faithfulness": 0.48241042912006377,
+    "answer_relevancy": 0.85,
+    "engine": "heuristic-fallback",
+    "answer_correctness": 0.72
+  },
+  "breakdown_by_type": {
+    "inference_query": {
+      "count": 16,
+      "mean_gold_hit_rate": 1.0,
+      "mean_answer_correctness": 0.875,
+      "avg_planner_sub_questions": 3.3125
+    },
+    "comparison_query": {
+      "count": 19,
+      "mean_gold_hit_rate": 1.0,
+      "mean_answer_correctness": 0.5263157894736842,
+      "avg_planner_sub_questions": 3.263157894736842
+    },
+    "temporal_query": {
+      "count": 15,
+      "mean_gold_hit_rate": 1.0,
+      "mean_answer_correctness": 0.8,
+      "avg_planner_sub_questions": 3.3333333333333335
+    }
+  }
+}

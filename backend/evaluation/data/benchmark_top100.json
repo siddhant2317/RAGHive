@@ -1,0 +1,2460 @@
+[
+  {
+    "id": 1,
+    "query": "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "Before his fall, Bankman-Fried made himself out to be the Good Boy of crypto — the trustworthy face of a sometimes-shady industry.",
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/",
+      "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/"
+    ],
+    "gold_titles": [
+      "SBF’s trial starts soon, but how did he — and FTX — get here?",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "The FTX trial is bigger than Sam Bankman-Fried"
+    ],
+    "gold_contexts": [
+      "Before his fall, Bankman-Fried made himself out to be the Good Boy of crypto — the trustworthy face of a sometimes-shady industry.",
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 2,
+    "query": "Which individual is implicated in both inflating the value of a Manhattan apartment to a figure not yet achieved in New York City's real estate history, according to 'Fortune', and is also accused of adjusting this apartment's valuation to compensate for a loss in another asset's worth, as reported by 'The Age'?",
+    "question_type": "inference_query",
+    "ground_truth": "Donald Trump",
+    "gold_facts": [
+      "No apartment in New York City has ever sold for close to that amount, James said.",
+      "The prosecution argues that was to mask a drop in the value of one of his other properties."
+    ],
+    "gold_urls": [
+      "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/",
+      "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+    ],
+    "gold_titles": [
+      "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+      "The $777 million surprise: Donald Trump is getting richer"
+    ],
+    "gold_contexts": [
+      "No apartment in New York City has ever sold for close to that amount, James said.",
+      "The prosecution argues that was to mask a drop in the value of one of his other properties."
+    ]
+  },
+  {
+    "id": 3,
+    "query": "Who is the figure associated with generative AI technology whose departure from OpenAI was considered shocking according to Fortune, and is also the subject of a prevailing theory suggesting a lack of full truthfulness with the board as reported by TechCrunch?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Altman",
+    "gold_facts": [
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran.",
+      "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/",
+      "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+    ],
+    "gold_titles": [
+      "WTF is going on at OpenAI? We have theories",
+      "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+    ],
+    "gold_contexts": [
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran.",
+      "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+    ]
+  },
+  {
+    "id": 4,
+    "query": "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "They really just want to be able to accept payments and generate more revenue from being able to do so.",
+      "The group reported $76 million in subscription revenue in 2021, compared to nearly $7 million in 2019."
+    ],
+    "gold_urls": [
+      "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+      "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/"
+    ],
+    "gold_titles": [
+      "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+      "How the conspiracy-fueled Epoch Times went mainstream and made millions"
+    ],
+    "gold_contexts": [
+      "They really just want to be able to accept payments and generate more revenue from being able to do so.",
+      "The group reported $76 million in subscription revenue in 2021, compared to nearly $7 million in 2019."
+    ]
+  },
+  {
+    "id": 5,
+    "query": "Which online betting platform provides a welcome bonus of up to $1000 in bonus bets for new customers' first losses, runs NBA betting promotions, and is anticipated to extend the same sign-up offer to new users in Vermont, as reported by both CBSSports.com and Sporting News?",
+    "question_type": "inference_query",
+    "ground_truth": "Caesars Sportsbook",
+    "gold_facts": [
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "Additionally, Caesars has a competitive welcome bonus for new players and runs NBA betting promos for existing players.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+      "https://www.sportingnews.com/us/betting/news/nba-roty-odds/7af3a635d324b28ff4c554fd",
+      "https://www.cbssports.com/general/news/2023-kentucky-online-sports-betting-sites-best-legal-sportsbooks-promos-bonuses-mobile-apps-how-to-bet/"
+    ],
+    "gold_titles": [
+      "Vermont Sportsbook Promos and Sports Betting Launch News",
+      "2023 Kentucky online sports betting sites: Best legal sportsbooks, promos, bonuses, mobile apps, how to bet",
+      "NBA Rookie of the Year Odds - Wembanyama the early favorite"
+    ],
+    "gold_contexts": [
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "Additionally, Caesars has a competitive welcome bonus for new players and runs NBA betting promos for existing players.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ]
+  },
+  {
+    "id": 6,
+    "query": "Who is the individual alleged to have built a thriving crypto exchange on falsehoods and is accused by the prosecution of committing fraud for personal gain, as reported by both Fortune and TechCrunch?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "But “all of that, all of it, was built on lies,” Rehn declared to the jury.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/"
+    ],
+    "gold_titles": [
+      "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier"
+    ],
+    "gold_contexts": [
+      "But “all of that, all of it, was built on lies,” Rehn declared to the jury.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 7,
+    "query": "Does the TechCrunch article on Twitch's subscription revenue split policy indicate a different monetization strategy compared to the TechCrunch article on Beeper's plans for Beeper Mini subscriptions?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Last year, the company announced that it would end the 70/30 subscription revenue split deal that it had offered select streamers in favor of prioritizing ad revenue.",
+      "“As soon as things stabilize (we hope they will), we’ll look at turning on subscriptions again,” the blog post reads."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/26/twitch-mike-minton-chief-monetization-officer-twitchcon-2023-partner-plus-revenue-split/",
+      "https://techcrunch.com/2023/12/11/beeper-mini-is-back-in-operation-after-apples-attempt-to-shut-it-down/"
+    ],
+    "gold_titles": [
+      "Beeper Mini is back in operation after Apple’s attempt to shut it down",
+      "Twitch’s money guy talks about the revenue split controversy and its monetization long game"
+    ],
+    "gold_contexts": [
+      "Last year, the company announced that it would end the 70/30 subscription revenue split deal that it had offered select streamers in favor of prioritizing ad revenue.",
+      "“As soon as things stabilize (we hope they will), we’ll look at turning on subscriptions again,” the blog post reads."
+    ]
+  },
+  {
+    "id": 8,
+    "query": "Does 'The New York Times' article attribute the success of the Buffalo Bills' defense to the contributions of Jordan Poyer, while the 'Sporting News' article suggests that the Baltimore Ravens' defense needs to improve before their game against the Cincinnati Bengals?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "What he has done, according to former Bills defensive coordinator Les Frazier, now an analyst for NFL Network, is enable his defense to be the best it can by lifting others through versatility, sacrifice, toughness and communication.",
+      "The defense needs to pick up the pieces, too, stat, ahead of facing the Bengals on a short week."
+    ],
+    "gold_urls": [
+      "https://theathletic.com/5133811/2023/12/14/buffalo-bills-jordan-poyer-ayahuasca/",
+      "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-lions-49ers-texans-jets-patriots/7b7ee6be935efc3c735d72ac"
+    ],
+    "gold_titles": [
+      "Alcoholism, Ayahuasca and the Enlightenment of an N.F.L. Player",
+      "NFL power rankings: Lions, 49ers level up; Texans jump Bengals, Bills; Jets, Patriots sink to bottom for Week 11"
+    ],
+    "gold_contexts": [
+      "What he has done, according to former Bills defensive coordinator Les Frazier, now an analyst for NFL Network, is enable his defense to be the best it can by lifting others through versatility, sacrifice, toughness and communication.",
+      "The defense needs to pick up the pieces, too, stat, ahead of facing the Bengals on a short week."
+    ]
+  },
+  {
+    "id": 9,
+    "query": "What is the name of the organization discussed in TechCrunch articles that, despite its financial instability, is recognized for creating ChatGPT, which is both a priority and a platform for ongoing innovations, and is planning to enhance its capabilities with the release of GPT-4 and associated APIs?",
+    "question_type": "inference_query",
+    "ground_truth": "OpenAI",
+    "gold_facts": [
+      "Despite being the hottest tech company in the world right now and everyone talking about ChatGPT, OpenAI isn’t exactly a sound business.",
+      "It has been a whirlwind four days for OpenAI, the generative AI poster child behind the smash hit ChatGPT.",
+      "Indeed, ChatGPT became priority number one at OpenAI — not simply a one-off product but a development platform to build upon.",
+      "OpenAI announced that GPT-4 with vision will become available alongside the upcoming launch of GPT-4 Turbo API."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/11/30/one-year-later-chatgpt-is-still-alive-and-kicking/",
+      "https://techcrunch.com/2023/11/21/how-the-openai-fiasco-could-bolster-meta-and-the-open-ai-movement/",
+      "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/",
+      "https://techcrunch.com/2023/09/28/chatgpt-everything-to-know-about-the-ai-chatbot/"
+    ],
+    "gold_titles": [
+      "How the OpenAI fiasco could bolster Meta and the ‘open AI’ movement",
+      "ChatGPT: Everything you need to know about the AI-powered chatbot",
+      "One year later, ChatGPT is still alive and kicking",
+      "WTF is going on at OpenAI? We have theories"
+    ],
+    "gold_contexts": [
+      "Despite being the hottest tech company in the world right now and everyone talking about ChatGPT, OpenAI isn’t exactly a sound business.",
+      "It has been a whirlwind four days for OpenAI, the generative AI poster child behind the smash hit ChatGPT.",
+      "Indeed, ChatGPT became priority number one at OpenAI — not simply a one-off product but a development platform to build upon.",
+      "OpenAI announced that GPT-4 with vision will become available alongside the upcoming launch of GPT-4 Turbo API."
+    ]
+  },
+  {
+    "id": 10,
+    "query": "Which company, as reported by both TechCrunch and The Verge, has spent billions to maintain its default search engine status on various platforms and is also accused of harming news publishers’ revenue through its business practices?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "5 things we learned so far about the Google antitrust case",
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 11,
+    "query": "Does 'The Age' article suggest that Australia's Davis Cup team is aiming for an improvement in their performance compared to the previous year, while the 'Sporting News' article indicates that the South Africa national rugby team has already achieved an improvement to reach the Rugby World Cup semi-finals?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "“Hopefully we can go one better this year,” he added, recalling the 2-0 defeat by Canada in 2022.",
+      "England will no doubt be looking to echo the spirit of 2019, when they beat the All Blacks 19-7 to reach the final, but in South Africa, they face a side who have taken their game to new heights just to reach the semis."
+    ],
+    "gold_urls": [
+      "https://www.theage.com.au/sport/tennis/biggest-win-of-my-career-de-minaur-popyrin-power-australia-into-davis-cup-final-20231125-p5emr5.html?ref=rss&utm_medium=rss&utm_source=rss_sport",
+      "https://www.sportingnews.com/us/rugby-union/news/watch-england-vs-south-africa-stream-channel-rugby-world-cup/20ce7b361138e7c1a1574572"
+    ],
+    "gold_titles": [
+      "‘Biggest win of my career’: De Minaur, Popyrin power Australia into Davis Cup final",
+      "Where to watch England vs South Africa: Live stream, TV channel, lineups, odds for 2023 Rugby World Cup semifinal"
+    ],
+    "gold_contexts": [
+      "“Hopefully we can go one better this year,” he added, recalling the 2-0 defeat by Canada in 2022.",
+      "England will no doubt be looking to echo the spirit of 2019, when they beat the All Blacks 19-7 to reach the final, but in South Africa, they face a side who have taken their game to new heights just to reach the semis."
+    ]
+  },
+  {
+    "id": 12,
+    "query": "After the TechCrunch report on October 7, 2023, concerning Dave Clark's comments on Flexport, and the subsequent TechCrunch article on October 30, 2023, regarding Ryan Petersen's actions at Flexport, was there a change in the nature of the events reported?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Turmoil at Flexport: Dave Clark, the former Amazon executive who was ousted as CEO of Flexport just a year into the job, fired back at its founder and board, calling recent reporting on the logistics company “deeply concerning.” Clark made the comments Monday in a lengthy post on social media site X following a report from CNBC that provided new information about his last days at Flexport, a freight forwarding and customs brokerage startup valued at $8 billion.",
+      "Petersen has spent the past month cutting costs, including laying off about 20% of its workers, or about 600 people."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/30/cruise-hits-the-brakes-on-driverless-uaw-makes-progress-and-more-ev-backpedaling/",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/"
+    ],
+    "gold_titles": [
+      "Cruise hits the brakes on driverless, UAW makes progress and more EV backpedaling",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier"
+    ],
+    "gold_contexts": [
+      "Turmoil at Flexport: Dave Clark, the former Amazon executive who was ousted as CEO of Flexport just a year into the job, fired back at its founder and board, calling recent reporting on the logistics company “deeply concerning.” Clark made the comments Monday in a lengthy post on social media site X following a report from CNBC that provided new information about his last days at Flexport, a freight forwarding and customs brokerage startup valued at $8 billion.",
+      "Petersen has spent the past month cutting costs, including laying off about 20% of its workers, or about 600 people."
+    ]
+  },
+  {
+    "id": 13,
+    "query": "Does 'The Independent - Life and Style' article suggesting Prince William's emotional state regarding Princess Diana's death align with the same publication's depiction of the events leading up to her death in 'The Crown season six'?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "After learning of Diana’s death from his father at the royal residence of Balmoral in Scotland, William (Rufus Kampa) is left heartbroken with grief and angry at his family’s response to it.",
+      "The latest installment takes place between the late 1990s to mid-2000s, and includes the lead-up to Princess Diana’s fatal Paris car crash in 1997."
+    ],
+    "gold_urls": [
+      "https://www.independent.co.uk/life-style/royal-family/news/princess-diana-st-tropez-b2449049.html",
+      "https://www.independent.co.uk/arts-entertainment/tv/news/crown-season-6-fact-fiction-diana-b2449430.html"
+    ],
+    "gold_titles": [
+      "Fans react to most ‘heartbreaking’ scene in The Crown",
+      "The Crown: What is fact and what is fiction on season 6?"
+    ],
+    "gold_contexts": [
+      "After learning of Diana’s death from his father at the royal residence of Balmoral in Scotland, William (Rufus Kampa) is left heartbroken with grief and angry at his family’s response to it.",
+      "The latest installment takes place between the late 1990s to mid-2000s, and includes the lead-up to Princess Diana’s fatal Paris car crash in 1997."
+    ]
+  },
+  {
+    "id": 14,
+    "query": "Which entity is currently engaged with Amazon to address competition concerns, facilitating dialogue with consumer groups against Meta, deploying staff within its AI Office for future regulations, and has previously focused on illegal content and disinformation issues related to the Israel-Hamas war, as reported by TechCrunch?",
+    "question_type": "inference_query",
+    "ground_truth": "European Commission",
+    "gold_facts": [
+      "We continue to work through the process with the European Commission and are focused on addressing its questions and any identified concerns at this stage.",
+      "The process also loops in the European Commission to help facilitate dialogue, assess issues and bring pressure to bear on unfair practices.",
+      "And some of these staff will also be deployed within the European Commission,” they added.",
+      "Its earlier actions were focused on concerns about the spread of illegal content and disinformation related to the Israel-Hamas war."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/18/x-dsa-probe/",
+      "https://techcrunch.com/2023/12/11/eu-ai-act-gpai-rules-evolve/",
+      "https://techcrunch.com/2023/11/27/eu-amazon-irobot-statement-of-objections/",
+      "https://techcrunch.com/2023/11/29/beuc-cpc-meta-complaint/"
+    ],
+    "gold_titles": [
+      "EU says incoming rules for general purpose AIs can evolve over time",
+      "European consumer groups band together to fight Meta’s self-serving ad-free sub — branding it ‘unfair’ and ‘illegal’",
+      "Elon Musk’s X faces first DSA probe in EU over illegal content risks, moderation, transparency and deceptive UX design",
+      "Amazon’s iRobot purchase sucks up formal competition concerns in EU"
+    ],
+    "gold_contexts": [
+      "We continue to work through the process with the European Commission and are focused on addressing its questions and any identified concerns at this stage.",
+      "The process also loops in the European Commission to help facilitate dialogue, assess issues and bring pressure to bear on unfair practices.",
+      "And some of these staff will also be deployed within the European Commission,” they added.",
+      "Its earlier actions were focused on concerns about the spread of illegal content and disinformation related to the Israel-Hamas war."
+    ]
+  },
+  {
+    "id": 15,
+    "query": "Which company, known for its dominance in the e-reader space and for offering exclusive invite-only deals during sales events, faced a stock decline due to an antitrust lawsuit reported by 'The Sydney Morning Herald' and discussed by sellers in a 'Cnbc | World Business News Leader' article?",
+    "question_type": "inference_query",
+    "ground_truth": "Amazon",
+    "gold_facts": [
+      "Amazon tumbled 4 per cent after the Federal Trade Commission and 17 state attorneys general filed an antitrust lawsuit against it.",
+      "During Prime Day this past summer, Amazon introduced invite-only deals—a system to help make it easier for Prime members to access deals that are expected to sell out quickly—and the company brought it back for Prime Big Deal Days.",
+      "Amazon, one of the pioneers of the e-reader, has dominated the space for years with its ever-expanding Kindle lineup, which consists of several unique models with their own pros and cons.",
+      "“Selling on Amazon is a life-changing opportunity and the amount of sellers that throw stones at the platform is astounding,” one user wrote."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/21539047/best-amazon-kindle-deals",
+      "https://www.cnbc.com/2023/10/06/amazon-sellers-sound-off-on-the-ftcs-long-overdue-antitrust-case.html",
+      "https://www.wired.com/story/best-october-prime-day-deals-2023-5/",
+      "https://www.smh.com.au/business/markets/asx-set-to-drop-as-wall-street-s-september-slump-deepens-20230927-p5e7v7.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+    ],
+    "gold_titles": [
+      "Amazon sellers sound off on the FTC's 'long-overdue' antitrust case",
+      "78 Absolute Best October Prime Day Deals (2023)",
+      "Here are the best Kindle deals right now",
+      "ASX set to drop as Wall Street’s September slump deepens"
+    ],
+    "gold_contexts": [
+      "Amazon tumbled 4 per cent after the Federal Trade Commission and 17 state attorneys general filed an antitrust lawsuit against it.",
+      "During Prime Day this past summer, Amazon introduced invite-only deals—a system to help make it easier for Prime members to access deals that are expected to sell out quickly—and the company brought it back for Prime Big Deal Days.",
+      "Amazon, one of the pioneers of the e-reader, has dominated the space for years with its ever-expanding Kindle lineup, which consists of several unique models with their own pros and cons.",
+      "“Selling on Amazon is a life-changing opportunity and the amount of sellers that throw stones at the platform is astounding,” one user wrote."
+    ]
+  },
+  {
+    "id": 16,
+    "query": "Was there no change in the portrayal of Google's influence on the digital ecosystem between the report from The Verge on Google's impact on the internet's appearance published on November 1, 2023, and the report from TechCrunch on a class action antitrust suit against Google published later?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "This whole line of argument is called “market definition.” If the court decides the relevant market is phones and app stores, not specifically Android ones, then Google’s on the road to victory.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/features/23931789/seo-search-engine-optimization-experts-google-results",
+      "https://www.theverge.com/23944251/epic-google-antitrust-trial-explainer-monopoly",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Epic v. Google, explained",
+      "The people who ruined the internet",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "This whole line of argument is called “market definition.” If the court decides the relevant market is phones and app stores, not specifically Android ones, then Google’s on the road to victory.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 17,
+    "query": "Does the Sporting News article suggest that streaming services do not require a subscription for viewing the Cowboys vs. 49ers game, in contrast to the Polygon article's claim about film availability on streaming platforms without a subscription?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "Fans can also stream the game via Peacock or NBCSports.com with a subscription, along with Fubo, which offers a free trial.",
+      "Where to watch: Streaming free with ads on Tubi, and free with a library card on Kanopy."
+    ],
+    "gold_urls": [
+      "https://www.polygon.com/what-to-watch/23959772/best-noir-movies-watch-streaming-neo-noir",
+      "https://www.sportingnews.com/us/nfl/news/cowboys-49ers-live-score-highlights-sunday-night-football/e46d8e03c6a948aa82f859c3"
+    ],
+    "gold_titles": [
+      "Watch great noir this Noirvember",
+      "Cowboys vs. 49ers live score, updates, highlights from NFL 'Sunday Night Football' game"
+    ],
+    "gold_contexts": [
+      "Fans can also stream the game via Peacock or NBCSports.com with a subscription, along with Fubo, which offers a free trial.",
+      "Where to watch: Streaming free with ads on Tubi, and free with a library card on Kanopy."
+    ]
+  },
+  {
+    "id": 18,
+    "query": "Has the advice provided by Sporting News to bettors regarding the evaluation of betting opportunities and offers involved reading requirements, going with the favored Eagles, and focusing on hype between the reports published on September 28, 2023, and December 18, 2023?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "We urge you to read the requirements for any available promotions and offers before accepting them so you’re aware of any restrictions before betting.",
+      "Since you need your moneyline bet to win to claim the $150 in bonus bets, if you’re wagering on tonight’s MNF game, you’ll probably want to go with the favored Eagles.",
+      "For bettors, where there is hype, there's also an opportunity to make some money."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/best-sportsbook-bonus-offers-eagles-seahawks-mnf-bet365-betmgm-betrivers-caesars-draftkings-fanduel%C2%A0/0cac736f90d80f21daafd8a2",
+      "https://www.sportingnews.com/us/betting/news/nba-roty-odds/7af3a635d324b28ff4c554fd",
+      "https://www.sportingnews.com/us/nfl/news/best-chiefs-jets-prop-stars-bets-fanduel-kelce-swift-snf/581275901fe0e3011cdcb562"
+    ],
+    "gold_titles": [
+      "FanDuel 'Prop Stars' Picks: Best bets for Travis Kelce & Taylor Swift-inspired props for Chiefs-Jets Week 4",
+      "Best sportsbook bonus offers for NFL Monday Night Football Eagles vs. Seahawks: Claim over $5,000 in bonuses from Bet365, BetMGM, BetRivers, Caesars Sportsbook, DraftKings and FanDuel ",
+      "NBA Rookie of the Year Odds - Wembanyama the early favorite"
+    ],
+    "gold_contexts": [
+      "We urge you to read the requirements for any available promotions and offers before accepting them so you’re aware of any restrictions before betting.",
+      "Since you need your moneyline bet to win to claim the $150 in bonus bets, if you’re wagering on tonight’s MNF game, you’ll probably want to go with the favored Eagles.",
+      "For bettors, where there is hype, there's also an opportunity to make some money."
+    ]
+  },
+  {
+    "id": 19,
+    "query": "Which company, covered by Engadget and Polygon, is set to release an updated gaming hardware with over 300 improvements on November 16, emphasizing a singular performance target for developers?",
+    "question_type": "inference_query",
+    "ground_truth": "Valve",
+    "gold_facts": [
+      "Valve has announced a new Steam Deck and — double surprise — we’ve already reviewed it.",
+      "Since the original Steam Deck launched, Valve has been improving the hardware through updates — its team estimates around 300 to date.",
+      "For now, Griffais explained, it's important to Valve that developers don't need to \"split their attention\" between different performance targets.",
+      "The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day."
+    ],
+    "gold_urls": [
+      "https://www.polygon.com/reviews/23950861/steam-deck-oled-review-valve-handheld-gaming",
+      "https://www.engadget.com/steam-deck-oled-review-its-just-better-180038030.html?src=rss",
+      "https://www.engadget.com/the-steam-deck-oled-arrives-november-16-with-an-improved-screen-and-longer-battery-life-180032945.html?src=rss"
+    ],
+    "gold_titles": [
+      "The Steam Deck OLED arrives November 16 with an improved screen and longer battery life",
+      "The Steam Deck OLED improves much more than its screen",
+      "Steam Deck OLED review: It's just better"
+    ],
+    "gold_contexts": [
+      "Valve has announced a new Steam Deck and — double surprise — we’ve already reviewed it.",
+      "Since the original Steam Deck launched, Valve has been improving the hardware through updates — its team estimates around 300 to date.",
+      "For now, Griffais explained, it's important to Valve that developers don't need to \"split their attention\" between different performance targets.",
+      "The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day."
+    ]
+  },
+  {
+    "id": 20,
+    "query": "Was there inconsistency in Jada Pinkett Smith's statements regarding what she learned from her children after The Independent - Life and Style's report on her views on self-acceptance published at 13:41:30, and before The Independent - Life and Style's subsequent report on the same topic published at 15:48:10 on the same day?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "This isn’t the first time that Jada has opened up about her long-term commitment to her husband.",
+      "Jada then praised her children for how they’ve helped her grow, adding: “My children, they’re little gurus.",
+      "She praised her and Will’s two children - Jaden, 25, and Willow, 22 - for being her “little gurus” throughout this time, noting that they’ve taught her “a deep sense of self-acceptance”."
+    ],
+    "gold_urls": [
+      "https://www.independent.co.uk/life-style/jada-pinkett-will-smith-prenup-b2430529.html",
+      "https://www.independent.co.uk/life-style/will-smith-jada-separation-divorce-b2429576.html"
+    ],
+    "gold_titles": [
+      "Jada Pinkett Smith and Will Smith have been separated since 2016 - when should couples just get divorced?",
+      "Jada Pinkett Smith reveals why she and Will Smith never signed a prenup"
+    ],
+    "gold_contexts": [
+      "This isn’t the first time that Jada has opened up about her long-term commitment to her husband.",
+      "Jada then praised her children for how they’ve helped her grow, adding: “My children, they’re little gurus.",
+      "She praised her and Will’s two children - Jaden, 25, and Willow, 22 - for being her “little gurus” throughout this time, noting that they’ve taught her “a deep sense of self-acceptance”."
+    ]
+  },
+  {
+    "id": 21,
+    "query": "Was the news about Taylor Swift's relationship with Travis Kelce inconsistent with the later report from The Independent - Life and Style on December 6, 2023?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "On his podcast, he later invited the “Anti-Hero” singer to one of his games at Arrowhead Stadium - an invitation she famously accepted on 24 September.",
+      "The game is taking place at Arrowhead Stadium, where Swift has performed herself and attended a game before.",
+      "Now, Swift has shared that she has nothing to hide in her new relationship with Kelce."
+    ],
+    "gold_urls": [
+      "https://www.independent.co.uk/life-style/taylor-swift-travis-kelce-tweets-b2453410.html",
+      "https://www.independent.co.uk/life-style/taylor-swift-time-person-of-the-year-b2459419.html",
+      "https://www.cbssports.com/nfl/news/taylor-swift-travis-kelce-timeline-everything-to-know-about-rumored-romance-between-pop-star-chiefs-te/"
+    ],
+    "gold_titles": [
+      "Taylor Swift-Travis Kelce timeline: Everything to know about rumored romance between pop star, Chiefs TE",
+      "Travis Kelce says he tried to delete his ‘nonsense’ tweets before they went viral",
+      "Taylor Swift is Time’s Person of the Year"
+    ],
+    "gold_contexts": [
+      "On his podcast, he later invited the “Anti-Hero” singer to one of his games at Arrowhead Stadium - an invitation she famously accepted on 24 September.",
+      "The game is taking place at Arrowhead Stadium, where Swift has performed herself and attended a game before.",
+      "Now, Swift has shared that she has nothing to hide in her new relationship with Kelce."
+    ]
+  },
+  {
+    "id": 22,
+    "query": "Has the portrayal of Google's market practices in reports by The Age before October 22, 2023, remained consistent with the depiction in The Verge's coverage of the Epic v. Google case, and with TechCrunch's report on the class action antitrust suit filed against Google?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "This whole line of argument is called “market definition.” If the court decides the relevant market is phones and app stores, not specifically Android ones, then Google’s on the road to victory.",
+      "Wired removed the article for not meeting its standards, but the degree to which it was shared on social media and boosted in write-ups at other outlets shows just how willing people are to accept foul play on Google’s part.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theage.com.au/technology/is-google-search-better-than-the-rest-and-is-that-fair-20231012-p5ebsk.html?ref=rss&utm_medium=rss&utm_source=rss_technology",
+      "https://www.theverge.com/23944251/epic-google-antitrust-trial-explainer-monopoly",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Epic v. Google, explained",
+      "Is Google Search better than the rest? And is that fair?",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "This whole line of argument is called “market definition.” If the court decides the relevant market is phones and app stores, not specifically Android ones, then Google’s on the road to victory.",
+      "Wired removed the article for not meeting its standards, but the degree to which it was shared on social media and boosted in write-ups at other outlets shows just how willing people are to accept foul play on Google’s part.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 23,
+    "query": "Does the TechCrunch article suggest that Amazon's large language model (LLM) is not trained on kids' responses, while The Age article raises concerns about TikTok's pixel collecting data without consent?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "In terms of privacy, the company notes it’s not training its LLM on kids’ answers.",
+      "Credit: AP ‘Remove that pixel’ The extent of data collected by TikTok’s pixel without user consent has caused concern among Australian marketers."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/25/amazon-brings-conversational-ai-to-kids-with-launch-of-explore-with-alexa/",
+      "https://www.theage.com.au/technology/mass-breach-of-privacy-tiktok-under-fire-for-tracking-users-online-20231224-p5etik.html?ref=rss&utm_medium=rss&utm_source=rss_technology"
+    ],
+    "gold_titles": [
+      "‘Mass breach of privacy’: TikTok under fire for tracking users online",
+      "Amazon brings conversational AI to kids with launch of ‘Explore with Alexa’"
+    ],
+    "gold_contexts": [
+      "In terms of privacy, the company notes it’s not training its LLM on kids’ answers.",
+      "Credit: AP ‘Remove that pixel’ The extent of data collected by TikTok’s pixel without user consent has caused concern among Australian marketers."
+    ]
+  },
+  {
+    "id": 24,
+    "query": "Did the report from Cnbc | World Business News Leader on \"Nike's Latin America and Asia Pacific unit\" or the article from Fortune on the \"U.S. home sales price\" both report a decrease in their respective financial figures?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "Sales in its Latin America and Asia Pacific unit came in 2% higher at $1.57 billion, just shy of the $1.59 billion analysts had expected, according to StreetAccount.",
+      "And even after a near doubling of mortgage rates, that figure rose to $69,400 by the second quarter of 1981."
+    ],
+    "gold_urls": [
+      "https://fortune.com/2023/10/06/home-price-outlook-bank-of-america-housing-recession-turbulence-1980s-not-2008/",
+      "https://www.cnbc.com/2023/09/28/nike-nke-earnings-q1-2024.html"
+    ],
+    "gold_titles": [
+      "Nike misses revenue expectations for the first time in two years, beats on earnings and gross margin",
+      "Buckle up for more ‘turbulence’ in the housing market, BofA says—it’s a housing recession, 1980s style"
+    ],
+    "gold_contexts": [
+      "Sales in its Latin America and Asia Pacific unit came in 2% higher at $1.57 billion, just shy of the $1.59 billion analysts had expected, according to StreetAccount.",
+      "And even after a near doubling of mortgage rates, that figure rose to $69,400 by the second quarter of 1981."
+    ]
+  },
+  {
+    "id": 25,
+    "query": "Did the coverage of ski resorts by 'The Independent - Travel' change after their report on the 'Swiss slopes of Zermatt and pistes of Vail in Colorado' on October 13th, 2023, compared to their subsequent report on 'Tremblant Ski Resort' on October 25th, 2023?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "Quebec’s premier ski resort sits at the foot of the eponymous mountain, whose pistes cater well to all abilities.",
+      "From the Swiss slopes of Zermatt to the pistes of Vail in Colorado, it’s not just the snow that sparkles."
+    ],
+    "gold_urls": [
+      "https://www.independent.co.uk/travel/skiing/best-luxury-ski-resorts-b2427066.html",
+      "https://www.independent.co.uk/travel/skiing/best-ski-holidays-canada-b2432416.html"
+    ],
+    "gold_titles": [
+      "7 of the best luxury ski resorts for a five-star experience",
+      "7 of the best ski holidays in Canada"
+    ],
+    "gold_contexts": [
+      "Quebec’s premier ski resort sits at the foot of the eponymous mountain, whose pistes cater well to all abilities.",
+      "From the Swiss slopes of Zermatt to the pistes of Vail in Colorado, it’s not just the snow that sparkles."
+    ]
+  },
+  {
+    "id": 26,
+    "query": "Which company, according to articles from TechCrunch and The Verge, not only spent billions to maintain its default search engine status across various devices and platforms but was also considered by a major tech competitor as the only valid option for such services at the time of their deal, and is simultaneously facing a class action lawsuit for allegedly harming news publishers' revenues through its business practices?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "“Certainly there wasn’t a valid alternative to Google at the time,” Cue said.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "5 things we learned so far about the Google antitrust case",
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "“Certainly there wasn’t a valid alternative to Google at the time,” Cue said.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 27,
+    "query": "Do 'The Verge' and 'Engadget' articles both suggest that 'Consumers' have guides or opportunities to make better purchasing decisions, while 'TechCrunch' discusses 'Consumers' desire for a new model in a different sector?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "And if you want to do even more research before making a buying decision, we’ve put together guides to the best wireless earbuds and best noise-canceling headphones, which can help you determine which pair is right for you.",
+      "Or, if you missed out on any of the deals from Prime Day in July, this year's \"Prime Big Deal Days\" will let you make up for that.",
+      "Consumers are hungry for a new way of social networking, where trust and safety are paramount and power isn’t centralized with a Big Tech CEO in charge… or at least that’s what Mozilla believes."
+    ],
+    "gold_urls": [
+      "https://www.engadget.com/best-october-amazon-prime-day-deals-100020186.html?src=rss",
+      "https://www.theverge.com/22307388/wireless-earbuds-deals-airpods-galaxy-buds-powerbeats",
+      "https://techcrunch.com/2023/11/03/why-mozilla-is-betting-on-a-decentralized-social-networking-future/"
+    ],
+    "gold_titles": [
+      "Why Mozilla is betting on a decentralized social networking future",
+      "The 30 best Amazon Prime Day deals for October 2023",
+      "Here are the best deals on headphones and wireless earbuds we could find"
+    ],
+    "gold_contexts": [
+      "And if you want to do even more research before making a buying decision, we’ve put together guides to the best wireless earbuds and best noise-canceling headphones, which can help you determine which pair is right for you.",
+      "Or, if you missed out on any of the deals from Prime Day in July, this year's \"Prime Big Deal Days\" will let you make up for that.",
+      "Consumers are hungry for a new way of social networking, where trust and safety are paramount and power isn’t centralized with a Big Tech CEO in charge… or at least that’s what Mozilla believes."
+    ]
+  },
+  {
+    "id": 28,
+    "query": "Who is the individual associated with OpenAI, recognized for both his vision of AI agents and his generosity, and has made headlines in both Fortune and TechCrunch for his controversial departure from the company?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Altman",
+    "gold_facts": [
+      "At its first developer conference last week, Altman was the main speaker showcasing a vision for a future of AI agents that could help people with a variety of tasks.",
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran.",
+      "More important than being one of the most brilliant and impactful people our industry has ever had Sam is one of the most generous and caring people I know.",
+      "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/",
+      "https://techcrunch.com/2023/11/17/sam-altman-is-out-as-openais-ceo/",
+      "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+    ],
+    "gold_titles": [
+      "WTF is going on at OpenAI? We have theories",
+      "Sam Altman ousted as OpenAI’s CEO",
+      "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+    ],
+    "gold_contexts": [
+      "At its first developer conference last week, Altman was the main speaker showcasing a vision for a future of AI agents that could help people with a variety of tasks.",
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran.",
+      "More important than being one of the most brilliant and impactful people our industry has ever had Sam is one of the most generous and caring people I know.",
+      "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+    ]
+  },
+  {
+    "id": 29,
+    "query": "What company, recently reported by TechCrunch to have made significant profitability in the third quarter, has also faced criticism for not adequately preventing incidents and streamlining driver sign-ups, despite being aware of safety concerns since 2014 and introducing new app features to address them?",
+    "question_type": "inference_query",
+    "ground_truth": "Uber",
+    "gold_facts": [
+      "Hundreds of women have filed lawsuits against Uber claiming the company hasn’t done enough to prevent instances of sexual assault by drivers.",
+      "The survivors in the joined lawsuit also allege that Uber’s “fast and shallow background checks” are substandard and designed to make it as easy as possible for drivers to sign up quickly.",
+      "Uber has attempted to address sexual assaults by drivers — which the lawsuits claim Uber has known about since 2014 — through new safety features in its app, like a 911 button and the ability to share location with a friend.",
+      "In the third quarter, Uber generated $394 million in operating income and $219 million worth of net income."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/11/07/ubers-q3-numbers-profitability-gains/",
+      "https://techcrunch.com/2023/10/13/uber-sexual-assault-survivors-call-for-in-car-cameras-tech-upgrades/"
+    ],
+    "gold_titles": [
+      "Uber sexual assault survivors call for in-car cameras, tech upgrades",
+      "Uber’s Q3 numbers include impressive profitability gains, slower-than-expected growth"
+    ],
+    "gold_contexts": [
+      "Hundreds of women have filed lawsuits against Uber claiming the company hasn’t done enough to prevent instances of sexual assault by drivers.",
+      "The survivors in the joined lawsuit also allege that Uber’s “fast and shallow background checks” are substandard and designed to make it as easy as possible for drivers to sign up quickly.",
+      "Uber has attempted to address sexual assaults by drivers — which the lawsuits claim Uber has known about since 2014 — through new safety features in its app, like a 911 button and the ability to share location with a friend.",
+      "In the third quarter, Uber generated $394 million in operating income and $219 million worth of net income."
+    ]
+  },
+  {
+    "id": 30,
+    "query": "After TechCrunch reported on October 31, 2023, about Google's financial strategies to maintain its search engine dominance, and again on December 15, 2023, about a class action antitrust suit filed against Google, was there inconsistency in the portrayal of Google's competitive practices according to TechCrunch?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "But it didn’t release the full model, Gemini Ultra — only a “lite” version called Gemini Pro.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/09/google-fakes-an-ai-demo-grand-theft-auto-vi-goes-viral-and-spotify-cuts-jobs/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line",
+      "5 things we learned so far about the Google antitrust case",
+      "Google fakes an AI demo, Grand Theft Auto VI goes viral and Spotify cuts jobs"
+    ],
+    "gold_contexts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "But it didn’t release the full model, Gemini Ultra — only a “lite” version called Gemini Pro.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 31,
+    "query": "Does the TechCrunch article on GPT-4 suggest a greater ease of prompting toxic output compared to other models, while the TechCrunch article on Meta's open source AI approach indicate concerns of potential danger and disinformation from industry competitors like Google, OpenAI, and Microsoft?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Because GPT-4 is more likely to follow the instructions of “jailbreaking” prompts, the co-authors claim that GPT-4 can be more easily prompted than other LLMs to spout toxic, biased text.",
+      "Google, OpenAI and Microsoft, a close OpenAI partner and investor, have been among the chief critics of Meta’s open source AI approach, arguing that it’s potentially dangerous and disinformation-encouraging."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/09/28/chatgpt-everything-to-know-about-the-ai-chatbot/",
+      "https://techcrunch.com/2023/12/05/meta-and-ibm-form-an-ai-alliance-but-to-what-end/"
+    ],
+    "gold_titles": [
+      "Meta and IBM form an AI Alliance, but to what end?",
+      "ChatGPT: Everything you need to know about the AI-powered chatbot"
+    ],
+    "gold_contexts": [
+      "Because GPT-4 is more likely to follow the instructions of “jailbreaking” prompts, the co-authors claim that GPT-4 can be more easily prompted than other LLMs to spout toxic, biased text.",
+      "Google, OpenAI and Microsoft, a close OpenAI partner and investor, have been among the chief critics of Meta’s open source AI approach, arguing that it’s potentially dangerous and disinformation-encouraging."
+    ]
+  },
+  {
+    "id": 32,
+    "query": "Does the Sporting News article claim that Caesars Sportsbook offers a cash-out option for early bet settlement, while the CBSSports.com and the second Sporting News article both focus on Caesars Sportsbook providing a welcome bonus offer for new customers?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Caesars also has a cash-out option that allows you to settle bets early to guarantee a payout (though at a reduced amount).",
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ],
+    "gold_urls": [
+      "https://www.cbssports.com/general/news/2023-kentucky-online-sports-betting-sites-best-legal-sportsbooks-promos-bonuses-mobile-apps-how-to-bet/",
+      "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+      "https://www.sportingnews.com/us/betting/news/mlb-betting-sites/90537abdc639ffc5d57a8c1b"
+    ],
+    "gold_titles": [
+      "MLB Betting Sites & Apps - The Best Baseball Sportsbooks 2023",
+      "Vermont Sportsbook Promos and Sports Betting Launch News",
+      "2023 Kentucky online sports betting sites: Best legal sportsbooks, promos, bonuses, mobile apps, how to bet"
+    ],
+    "gold_contexts": [
+      "Caesars also has a cash-out option that allows you to settle bets early to guarantee a payout (though at a reduced amount).",
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ]
+  },
+  {
+    "id": 33,
+    "query": "Does the TechCrunch article on generative AI in the enterprise suggest that CIOs are more cautious in their AI adoption strategy compared to the belief of business leaders mentioned in another TechCrunch article, who think AI will be essential for all businesses within five years?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "“So we’ve been doing this whole push for AI over the last maybe six or nine months and we’re at the point right now where we’re building specific use cases for each different team and function within the firm.” He cautions that it’s early, and they are still exploring ways in which it can help, but so far the results have been good in terms of offering more efficient ways to do things.",
+      "Ninety-four percent of business leaders agree AI will be critical to all businesses’ success over the next five years, and total global spending on AI is expected to reach $154 billion by the end of this year, a 27% increase from 2022."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/15/when-it-comes-to-generative-ai-in-the-enterprise-cios-are-taking-it-slow/",
+      "https://techcrunch.com/2023/10/13/6-vcs-explain-how-startups-can-capture-and-defend-marketshare-in-the-ai-era/"
+    ],
+    "gold_titles": [
+      "When it comes to generative AI in the enterprise, CIOs are taking it slow",
+      "6 VCs explain how startups can capture and defend marketshare in the AI era"
+    ],
+    "gold_contexts": [
+      "“So we’ve been doing this whole push for AI over the last maybe six or nine months and we’re at the point right now where we’re building specific use cases for each different team and function within the firm.” He cautions that it’s early, and they are still exploring ways in which it can help, but so far the results have been good in terms of offering more efficient ways to do things.",
+      "Ninety-four percent of business leaders agree AI will be critical to all businesses’ success over the next five years, and total global spending on AI is expected to reach $154 billion by the end of this year, a 27% increase from 2022."
+    ]
+  },
+  {
+    "id": 34,
+    "query": "Between the TechCrunch report on Google's approach to deepfake election risks and the subsequent TechCrunch report on a news publisher filing an antitrust suit against Google, was there a change in the portrayal of Google's impact on the industry?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "She admits that she may have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue.",
+      "Over the next six months Google’s report states it has no additional measures planned for YouTube.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theage.com.au/technology/is-google-search-better-than-the-rest-and-is-that-fair-20231012-p5ebsk.html?ref=rss&utm_medium=rss&utm_source=rss_technology",
+      "https://techcrunch.com/2023/09/26/generative-ai-disinformation-risks/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Deepfake election risks trigger EU call for more generative AI safeguards",
+      "Is Google Search better than the rest? And is that fair?",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "She admits that she may have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue.",
+      "Over the next six months Google’s report states it has no additional measures planned for YouTube.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 35,
+    "query": "Did The Independent - Sports report on the All Blacks' home victories against Ireland, South Africa, and Argentina last summer on October 14, 2023, and did The Roar | Sports Writers Blog report on Argentina's victories over the All Blacks in Christchurch last year and their first victory in 2020 in Sydney on October 18, 2023, making the reporting on the All Blacks' defeats by Argentina consistent?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "As for the All Blacks, they looked lost at times during this World Cup cycle and it’s still faintly remarkable that head coach Ian Foster survived last summer as the home defeats to Ireland, South Africa and Argentina piled up.",
+      "It comes despite Argentina knocking over the All Blacks last year in Christchurch, as well as a maiden defeat in 2020 in Sydney."
+    ],
+    "gold_urls": [
+      "https://www.independent.co.uk/sport/rugby/rugby-union/ireland-new-zealand-all-blacks-result-rugby-world-cup-b2429900.html",
+      "https://www.theroar.com.au/2023/10/19/it-happens-all-blacks-defend-star-centre-after-spray-as-cheika-heaps-pressure-on-favourites-new-zealand/"
+    ],
+    "gold_titles": [
+      "‘It happens’: All Blacks defend star centre after spray as Cheika heaps pressure on ‘favourites’ New Zealand",
+      "Thirty-seven phases of agony define Ireland’s greatest heartbreak as curse continues"
+    ],
+    "gold_contexts": [
+      "As for the All Blacks, they looked lost at times during this World Cup cycle and it’s still faintly remarkable that head coach Ian Foster survived last summer as the home defeats to Ireland, South Africa and Argentina piled up.",
+      "It comes despite Argentina knocking over the All Blacks last year in Christchurch, as well as a maiden defeat in 2020 in Sydney."
+    ]
+  },
+  {
+    "id": 36,
+    "query": "Does the TechCrunch article suggest that Sam Altman is involved in a new venture, while the Fortune article discusses the roles of Matt Huang and Gary Wang in the context of venture capital and FTX, without indicating any new venture involvement for them?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Altman has been telling investors that he’s planning to launch a new venture, according to The Information.",
+      "Yedidia will continue his testimony on Thursday, followed by Matt Huang, a former partner at the high-powered venture capital firm Sequoia Capital, and then Gary Wang, a key Bankman-Fried lieutenant and one of the government’s star witnesses."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/11/18/a-timeline-of-sam-altmans-firing-from-openai-and-the-fallout/",
+      "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/"
+    ],
+    "gold_titles": [
+      "A timeline of Sam Altman’s firing from OpenAI — and the fallout",
+      "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand"
+    ],
+    "gold_contexts": [
+      "Altman has been telling investors that he’s planning to launch a new venture, according to The Information.",
+      "Yedidia will continue his testimony on Thursday, followed by Matt Huang, a former partner at the high-powered venture capital firm Sequoia Capital, and then Gary Wang, a key Bankman-Fried lieutenant and one of the government’s star witnesses."
+    ]
+  },
+  {
+    "id": 37,
+    "query": "Did the 'Fortune' report on Donald Trump's real estate valuations published on September 26, 2023, disagree with 'The Age' report regarding the allegation that Donald Trump increased the value of his penthouse apartment in the matter of inflating property values?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "James is seeking $250 million in penalties and a ban on Trump doing business in New York, his home state.",
+      "No apartment in New York City has ever sold for close to that amount, James said.",
+      "The prosecution argues that was to mask a drop in the value of one of his other properties."
+    ],
+    "gold_urls": [
+      "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/",
+      "https://www.theage.com.au/business/companies/the-777-million-surprise-donald-trump-is-getting-richer-20231108-p5eicf.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+    ],
+    "gold_titles": [
+      "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+      "The $777 million surprise: Donald Trump is getting richer"
+    ],
+    "gold_contexts": [
+      "James is seeking $250 million in penalties and a ban on Trump doing business in New York, his home state.",
+      "No apartment in New York City has ever sold for close to that amount, James said.",
+      "The prosecution argues that was to mask a drop in the value of one of his other properties."
+    ]
+  },
+  {
+    "id": 38,
+    "query": "What entity, discussed in articles from both The Verge and Fortune, was involved in implementing a system to prevent liquidation due to software issues, took on losses to maintain another company's balance sheet, and claimed to have acted legally in its business practices as a customer, payment processor, and market maker?",
+    "question_type": "inference_query",
+    "ground_truth": "Alameda Research",
+    "gold_facts": [
+      "Because of that experience, Bankman-Fried suggested an “alert” or “delay” that would keep Alameda from being liquidated by a bug.",
+      "Unfortunately, she did say that she had conversations with investors as part of their due diligence — and, of course, Alameda was taking on losses from FTX to keep FTX’s balance sheet pristine.",
+      "It was a “very innovative, successful company.” And the business practices between the two were reasonable, he argued, claiming that Alameda acted legally as an FTX customer, payment processor, and market maker, or financial entity that acts as a trading partner for customers looking to buy and sell cryptocurrencies."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/10/27/23935683/sam-bankman-fried-ftx-fraud-direct-testimony-jury",
+      "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/",
+      "https://www.theverge.com/2023/10/12/23915108/sam-bankman-fried-ftx-alameda-caroline-ellison-lawyers"
+    ],
+    "gold_titles": [
+      "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+      "How is it still getting worse for Sam Bankman-Fried?",
+      "The jury finally hears from Sam Bankman-Fried"
+    ],
+    "gold_contexts": [
+      "Because of that experience, Bankman-Fried suggested an “alert” or “delay” that would keep Alameda from being liquidated by a bug.",
+      "Unfortunately, she did say that she had conversations with investors as part of their due diligence — and, of course, Alameda was taking on losses from FTX to keep FTX’s balance sheet pristine.",
+      "It was a “very innovative, successful company.” And the business practices between the two were reasonable, he argued, claiming that Alameda acted legally as an FTX customer, payment processor, and market maker, or financial entity that acts as a trading partner for customers looking to buy and sell cryptocurrencies."
+    ]
+  },
+  {
+    "id": 39,
+    "query": "Who is the individual associated with the rise of artificial intelligence and generative AI technology, who did not attempt to be removed from OpenAI by its co-founders according to 'The Age', became a prominent voice in Silicon Valley as reported by 'Fortune', and was involved in a controversial departure from OpenAI that led to speculation about truthfulness with the board as discussed by 'TechCrunch'?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Altman",
+    "gold_facts": [
+      "“There was no attempt to remove Sam Altman from OpenAI by the co-founders of Anthropic,” said an Anthropic spokesperson, Sally Aldous.",
+      "In the year since Altman catapulted ChatGPT to global fame, he has become Silicon Valley’s sought-after voice on the promise and potential dangers of artificial intelligence and his sudden and mostly unexplained exit brought uncertainty to the industry’s future.",
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran.",
+      "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/",
+      "https://www.theage.com.au/business/entrepreneurship/how-ego-and-fear-fuelled-the-rise-of-artificial-intelligence-20231205-p5ep7j.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+      "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+    ],
+    "gold_titles": [
+      "WTF is going on at OpenAI? We have theories",
+      "How ego and fear fuelled the rise of artificial intelligence",
+      "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+    ],
+    "gold_contexts": [
+      "“There was no attempt to remove Sam Altman from OpenAI by the co-founders of Anthropic,” said an Anthropic spokesperson, Sally Aldous.",
+      "In the year since Altman catapulted ChatGPT to global fame, he has become Silicon Valley’s sought-after voice on the promise and potential dangers of artificial intelligence and his sudden and mostly unexplained exit brought uncertainty to the industry’s future.",
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran.",
+      "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+    ]
+  },
+  {
+    "id": 40,
+    "query": "Does the article from The Verge suggest that Google's influence on the internet's appearance is a different aspect of its impact compared to the financial influence on platforms described in the TechCrunch article about Google's spending, and is the anticompetitive behavior towards news publishers mentioned in another TechCrunch article a separate issue from these influences?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "In our last roundup, we learned how Google spent $26.3 billion in 2021 making itself the default search engine across platforms and how Google tried to have Chrome preinstalled on iPhones.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/features/23931789/seo-search-engine-optimization-experts-google-results",
+      "https://techcrunch.com/2023/11/13/more-from-the-us-v-google-trial-vertical-search-pre-installs-and-the-case-of-firefox-yahoo/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo",
+      "The people who ruined the internet",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "In our last roundup, we learned how Google spent $26.3 billion in 2021 making itself the default search engine across platforms and how Google tried to have Chrome preinstalled on iPhones.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 41,
+    "query": "Does the TechCrunch article suggest that the success in \"North America's EV market\" is due to the size and price of electric vehicles, while The Verge article focuses on Donald Trump's criticism of electric vehicles regarding their cost, range, and impact on American jobs?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "Here we’ll take a look at the small and low(er)-priced EVs that didn’t make it — the flops, the failures to launch, the u-turns and holdouts of North America’s size- and range-obsessed EV market.",
+      "Last night, former President and current Republican frontrunner Donald Trump appeared before a crowd in suburban Detroit and tried out his new attack lines against electric vehicles."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/19/the-small-and-affordable-evs-we-lost-in-2023/",
+      "https://www.theverge.com/2023/9/28/23894243/trump-electric-vehicle-uaw-union-strike-biden-election"
+    ],
+    "gold_titles": [
+      "The small and affordable EVs we lost in 2023",
+      "Trump and the GOP are trying to drive a wedge between autoworkers and EVs"
+    ],
+    "gold_contexts": [
+      "Here we’ll take a look at the small and low(er)-priced EVs that didn’t make it — the flops, the failures to launch, the u-turns and holdouts of North America’s size- and range-obsessed EV market.",
+      "Last night, former President and current Republican frontrunner Donald Trump appeared before a crowd in suburban Detroit and tried out his new attack lines against electric vehicles."
+    ]
+  },
+  {
+    "id": 42,
+    "query": "Between the TechCrunch report on Epic Games' antitrust battle with Google published on November 6, 2023, and the TechCrunch report on a news publisher filing a class action antitrust suit against Google published on December 15, 2023, was there consistency in the portrayal of Google's anticompetitive allegations?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Epic will also suggest that Google hid items from discovery by allowing execs and employees to have “off the record” chats, but Google will counter this as well, saying it has provided the court with thousands of chat logs and millions of documents.",
+      "In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+      "https://techcrunch.com/2023/11/06/what-to-know-about-fortnite-maker-epic-games-antitrust-battle-with-google-starting-today/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "What to know about Fortnite maker Epic Games’ antitrust battle with Google, starting today",
+      "Early impressions of Google’s Gemini aren’t great",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "Epic will also suggest that Google hid items from discovery by allowing execs and employees to have “off the record” chats, but Google will counter this as well, saying it has provided the court with thousands of chat logs and millions of documents.",
+      "In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 43,
+    "query": "Does the article from Polygon discussing the Barbie film describe Mattel's portrayal in the same light as how The Independent - Life and Style article describes Mattel's handling of the Wilma Mankiller Barbie doll?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "They package these ideas into a giddy satire full of bright and winning performances, pointed jokes aimed at Mattel and the corporate world, terrific casting (Issa Rae as President Barbie, Simu Liu as one of many Kens, and Kate McKinnon as Weird Barbie are standouts), and endless cultural gags.",
+      "However, Mattel has now faced some criticism over the doll, with people calling the toy company out for inaccuracies."
+    ],
+    "gold_urls": [
+      "https://www.independent.co.uk/life-style/mattel-cherokee-barbie-criticism-b2459522.html",
+      "https://www.polygon.com/what-to-watch/23597815/best-movies-2023"
+    ],
+    "gold_titles": [
+      "Mattel slammed for ‘inaccurate’ Cherokee Barbie",
+      "The best movies of 2023 so far"
+    ],
+    "gold_contexts": [
+      "They package these ideas into a giddy satire full of bright and winning performances, pointed jokes aimed at Mattel and the corporate world, terrific casting (Issa Rae as President Barbie, Simu Liu as one of many Kens, and Kate McKinnon as Weird Barbie are standouts), and endless cultural gags.",
+      "However, Mattel has now faced some criticism over the doll, with people calling the toy company out for inaccuracies."
+    ]
+  },
+  {
+    "id": 44,
+    "query": "Does the TalkSport article suggest that Manchester United's defensive performance in the Champions League group stages is worse than in previous years, as indicated by a new record for goals conceded, while The Guardian article implies that Manchester United's overall performance under pressure in the Champions League, especially in Istanbul, has been consistently poor?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "United have also conceded 14 goals in the Champions League group stages, a new and unwanted record for the club that could get worse when they face Bayern in the final match.",
+      "When it comes to pressure in the Champions League of late, United do not cope well and there are few events trickier than a night in Istanbul."
+    ],
+    "gold_urls": [
+      "https://www.theguardian.com/football/2023/nov/27/manchester-united-head-for-istanbul-with-good-intentions-but-bad-memories-galatasaray-champions-league",
+      "https://talksport.com/football/1659923/man-utd-defending-scars-champions-league/"
+    ],
+    "gold_titles": [
+      "Leaky defence ‘isn’t good enough’ and ‘scars’ grow from throwing away leads – It’s all going wrong for Manchester United in Europe",
+      "Manchester United face Galatasaray with high hopes but bad memories"
+    ],
+    "gold_contexts": [
+      "United have also conceded 14 goals in the Champions League group stages, a new and unwanted record for the club that could get worse when they face Bayern in the final match.",
+      "When it comes to pressure in the Champions League of late, United do not cope well and there are few events trickier than a night in Istanbul."
+    ]
+  },
+  {
+    "id": 45,
+    "query": "Between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the report by TechCrunch on the class action antitrust suit against Google published on December 15, 2023, was there no change in the portrayal of Google's business practices with other companies?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "Google compared the performance of Gemini Pro to GPT-4’s predecessor, GPT-3.5, a model that’s around a year old.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google",
+      "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Early impressions of Google’s Gemini aren’t great",
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "Google compared the performance of Gemini Pro to GPT-4’s predecessor, GPT-3.5, a model that’s around a year old.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 46,
+    "query": "Does the TechCrunch article on Israel's tech employees suggest a different scale of impact from the war on workforce mobilization compared to the TechCrunch article on GitLab's workforce reduction?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "With the tech industry skewing younger, it’s estimated that anywhere between 10% and 30% of all of Israel’s tech employees are getting mobilized.",
+      "The round of redundancies will impact around 114 people, though that specific figure is dependent on its actual headcount as of February 9."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/13/israels-startup-ecosystem-down-but-not-out/",
+      "https://techcrunch.com/2023/09/28/tech-layoffs-2023-list/"
+    ],
+    "gold_titles": [
+      "Israel’s startup ecosystem: down but not out",
+      "A comprehensive list of 2023 tech layoffs"
+    ],
+    "gold_contexts": [
+      "With the tech industry skewing younger, it’s estimated that anywhere between 10% and 30% of all of Israel’s tech employees are getting mobilized.",
+      "The round of redundancies will impact around 114 people, though that specific figure is dependent on its actual headcount as of February 9."
+    ]
+  },
+  {
+    "id": 47,
+    "query": "Did the Sporting News report a victory for the Dallas Cowboys over the Seattle Seahawks in Week 13 of the NFL season, and did the same source also report a win for the Detroit Lions against the Green Bay Packers?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "The Cowboys opened Week 13 by rallying to beat the Seahawks on Thursday night, keeping the heat on the losing Eagles ahead of them before hosting that team in Dallas in Week 14.",
+      "Fueled by a stout defensive showing, a gritty run game and a bit of fairy dust from the likes of St. Brown, Sam LaPorta and Josh Reynolds, the Lions cruised to a 34-20 win over their hated NFC North rivals, Green Bay."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/nfl/news/nfl-standings-2023-playoff-picture-week-13/d51dfe0fbd879c7a1bbadb06",
+      "https://www.sportingnews.com/us/nfl/news/lions-packers-live-score-highlights-thursday-night-football/c8af29e6e4202ddb91a41437"
+    ],
+    "gold_titles": [
+      "Lions vs. Packers live score, updates, highlights from NFL 'Thursday Night Football' game",
+      "NFL standings: Updated AFC, NFC playoff picture for Week 13 of 2023 season"
+    ],
+    "gold_contexts": [
+      "The Cowboys opened Week 13 by rallying to beat the Seahawks on Thursday night, keeping the heat on the losing Eagles ahead of them before hosting that team in Dallas in Week 14.",
+      "Fueled by a stout defensive showing, a gritty run game and a bit of fairy dust from the likes of St. Brown, Sam LaPorta and Josh Reynolds, the Lions cruised to a 34-20 win over their hated NFC North rivals, Green Bay."
+    ]
+  },
+  {
+    "id": 48,
+    "query": "Who is the player that, according to Sporting News, is the top wide receiver for Week 14 and may struggle to achieve 2,000-plus receiving yards in a single season due to strong pass defenses, and according to CBSSports.com, needs to average almost 153 yards per game in his final three games to reach this goal?",
+    "question_type": "inference_query",
+    "ground_truth": "Tyreek Hill",
+    "gold_facts": [
+      "The league's leading receiver, Tyreek Hill (vs. Titans in Week 14), stands as the unquestioned WR1 for Week 14 after torching the Commanders to the tune of five catches, 157 yards, and two TDs.",
+      "152.67 -- After missing last week's game, Tyreek Hill now needs to average almost 153 yards per game in his final three to reach his stated goal of 2,000 receiving yards this season.",
+      "Of Miami's five remaining opponents, four have pass defenses ranked in the league's top eight."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/fantasy/news/fantasy-football-wr-ppr-rankings-week-14-wide-receiver/61c46f5567ecacb64e039100",
+      "https://www.cbssports.com/fantasy/football/news/fantasy-football-week-16-wide-receiver-preview-waiver-adds-dfs-plays-and-more/",
+      "https://www.sportingnews.com/us/betting/news/nfl-awards-odds-longshots-mvp-opoy-dpoy/ed7dc8b5ba19eb3e71c53349"
+    ],
+    "gold_titles": [
+      "NFL awards odds: Six longshots bettors should consider for MVP, OPOY, DPOY and more",
+      "Fantasy Football Week 16 Wide Receiver Preview: Waiver adds, DFS plays, and more",
+      "Fantasy Football WR PPR Rankings Week 14: Who to start, best sleepers at wide receiver"
+    ],
+    "gold_contexts": [
+      "The league's leading receiver, Tyreek Hill (vs. Titans in Week 14), stands as the unquestioned WR1 for Week 14 after torching the Commanders to the tune of five catches, 157 yards, and two TDs.",
+      "152.67 -- After missing last week's game, Tyreek Hill now needs to average almost 153 yards per game in his final three to reach his stated goal of 2,000 receiving yards this season.",
+      "Of Miami's five remaining opponents, four have pass defenses ranked in the league's top eight."
+    ]
+  },
+  {
+    "id": 49,
+    "query": "Was there inconsistency in the promotional offers reported by Sporting News on September 26, 2023, regarding the Caesars Sportsbook promo for new sign-ups in Vermont, and by CBSSports.com on October 13, 2023, about the Caesars Sportsbook offer for new customers?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "Additionally, Caesars has a competitive welcome bonus for new players and runs NBA betting promos for existing players.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+      "https://www.sportingnews.com/us/betting/news/nba-roty-odds/7af3a635d324b28ff4c554fd",
+      "https://www.cbssports.com/general/news/2023-kentucky-online-sports-betting-sites-best-legal-sportsbooks-promos-bonuses-mobile-apps-how-to-bet/"
+    ],
+    "gold_titles": [
+      "Vermont Sportsbook Promos and Sports Betting Launch News",
+      "2023 Kentucky online sports betting sites: Best legal sportsbooks, promos, bonuses, mobile apps, how to bet",
+      "NBA Rookie of the Year Odds - Wembanyama the early favorite"
+    ],
+    "gold_contexts": [
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "Additionally, Caesars has a competitive welcome bonus for new players and runs NBA betting promos for existing players.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ]
+  },
+  {
+    "id": 50,
+    "query": "Did the Sporting News report on Elijah Garcia's 16th victory before The Roar | Sports Writers Blog covered the first-round knockout by Jai Opetaia against Ellis Zorro?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Garcia then took his time picking his spots as a huge combination forced the hand of referee Tony Weeks at the 1:26 mark to get his 16th victory.",
+      "In a bout reportedly worth $680,000 to the Australian, he wasted little time, a huge left hand obliterating Zorro with four seconds remaining in the first round."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/boxing/news/canelo-alvarez-vs-jermell-charlo-updates-results-highlights/fa89de539f8e4132e0ffa8c1",
+      "https://www.theroar.com.au/2023/12/24/as-clinical-as-it-gets-unbeaten-aussie-moves-to-24-0-with-stunning-first-round-ko-of-hapless-englishman/"
+    ],
+    "gold_titles": [
+      "‘As clinical as it gets’: Unbeaten Aussie moves to 24-0 with stunning first-round KO of hapless Englishman",
+      "Canelo Alvarez vs Jermell Charlo live fight updates, results, highlights from 2023 boxing fight"
+    ],
+    "gold_contexts": [
+      "Garcia then took his time picking his spots as a huge combination forced the hand of referee Tony Weeks at the 1:26 mark to get his 16th victory.",
+      "In a bout reportedly worth $680,000 to the Australian, he wasted little time, a huge left hand obliterating Zorro with four seconds remaining in the first round."
+    ]
+  },
+  {
+    "id": 51,
+    "query": "Does the TechCrunch article suggest that Apple imposes restrictions on browser selection on iPhones, while The Verge article claims that Apple enforces uniform terms through its store and payment system, and does the Engadget article focus on Apple's hardware updates rather than its software policies?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "The agreement also meant that Apple never switched to a Google competitor or allowed users to choose their browser when setting up their iPhones.",
+      "But, if rumors are to be believed, Apple's focus during the Scary Fast event will be on Macs and a fresh batch of chipsets to power them.",
+      "They use their store, their payments, they force developers to all have the same terms, they force OEMs and carriers to all have the same terms."
+    ],
+    "gold_urls": [
+      "https://www.engadget.com/what-we-expect-at-apples-scary-fast-event-m3-powered-macbook-pros-and-new-imacs-191549274.html?src=rss",
+      "https://www.theverge.com/23996474/epic-tim-sweeney-interview-win-google-antitrust-lawsuit-district-court",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "Tim Sweeney on Epic’s victory royale over Google",
+      "What we expect at Apple's Scary Fast event: M3-powered MacBook Pros and new iMacs",
+      "5 things we learned so far about the Google antitrust case"
+    ],
+    "gold_contexts": [
+      "The agreement also meant that Apple never switched to a Google competitor or allowed users to choose their browser when setting up their iPhones.",
+      "But, if rumors are to be believed, Apple's focus during the Scary Fast event will be on Macs and a fresh batch of chipsets to power them.",
+      "They use their store, their payments, they force developers to all have the same terms, they force OEMs and carriers to all have the same terms."
+    ]
+  },
+  {
+    "id": 52,
+    "query": "Which player, known for influencing Argentina's forward line with a youth movement including Julian Alvarez and Alejandro Garnacho, recently returned to play for Inter Miami and is expected to participate in their match after a period of injury, according to reports from Sporting News?",
+    "question_type": "inference_query",
+    "ground_truth": "Lionel Messi",
+    "gold_facts": [
+      "Messi, who had missed the last four games due to injury, returned to play 35 minutes off the bench, but by the time he stepped on the pitch, Inter Miami’s early dominance in the match had come and gone.",
+      "2 hours to kickoff: A report from well-connected Argentine journalist Gaston Edul last night indicated that Inter Miami are likely to have Lionel Messi back for this match in some capacity.",
+      "He is helping to usher in a youth movement up front for Argentina, with Julian Alvarez and Alejandro Garnacho considered the future of the forward line."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/soccer/news/watch-argentina-vs-paraguay-stream-tv-lineups-odds-qualifying/9852101b5448230da880d549",
+      "https://www.sportingnews.com/us/soccer/news/inter-miami-vs-fc-cincinnati-live-score-result-highlights-mls/6288f57a14a413f02512e266"
+    ],
+    "gold_titles": [
+      "Watch Argentina vs Paraguay live stream, TV channel, lineups, betting odds for World Cup qualifying match",
+      "Inter Miami vs FC Cincinnati live score, result, updates, highlights with Lionel Messi's MLS playoffs on line"
+    ],
+    "gold_contexts": [
+      "Messi, who had missed the last four games due to injury, returned to play 35 minutes off the bench, but by the time he stepped on the pitch, Inter Miami’s early dominance in the match had come and gone.",
+      "2 hours to kickoff: A report from well-connected Argentine journalist Gaston Edul last night indicated that Inter Miami are likely to have Lionel Messi back for this match in some capacity.",
+      "He is helping to usher in a youth movement up front for Argentina, with Julian Alvarez and Alejandro Garnacho considered the future of the forward line."
+    ]
+  },
+  {
+    "id": 53,
+    "query": "Which individual, associated with both the beginning of a criminal trial reported by TechCrunch and the persuasion of a former Jane Street colleague as detailed by Fortune, is the same person who has entered a not-guilty plea to charges as covered by TechCrunch and is alleged by the prosecution in another TechCrunch article to have sought wealth, power, and influence through fraud?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "And after Bankman-Fried left Jane Street, the high-frequency trading firm where the former billionaire got his start in finance after MIT, he persuaded Yedidia to join him as a trader at Alameda and then as a developer at FTX.",
+      "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/",
+      "https://techcrunch.com/2023/10/02/sbf-60-minutes/"
+    ],
+    "gold_titles": [
+      "SBF’s trial starts soon, but how did he — and FTX — get here?",
+      "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run"
+    ],
+    "gold_contexts": [
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "And after Bankman-Fried left Jane Street, the high-frequency trading firm where the former billionaire got his start in finance after MIT, he persuaded Yedidia to join him as a trader at Alameda and then as a developer at FTX.",
+      "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 54,
+    "query": "Does the 'Sporting News' article suggest that the Seattle Seahawks are currently on a winning streak, in contrast to the 'Essentially Sports' article which discusses the Houston Astros having had a successful streak prior to their controversy?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "The Eagles are looking to rebound against a Seahawks team that has been reeling even worse, losing four straight.",
+      "By the time the controversy was uncovered, the Astros were well into establishing a streak of successful years."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/best-sportsbook-bonus-offers-eagles-seahawks-mnf-bet365-betmgm-betrivers-caesars-draftkings-fanduel%C2%A0/0cac736f90d80f21daafd8a2",
+      "https://www.essentiallysports.com/mlb-baseball-news-how-did-the-houston-astros-cheat-in-twenty-seventeen-everything-to-know-about-a-dark-moment-in-mlb-history/"
+    ],
+    "gold_titles": [
+      "How Did the Houston Astros Cheat in 2017? Everything to Know About a Dark Moment in MLB History",
+      "Best sportsbook bonus offers for NFL Monday Night Football Eagles vs. Seahawks: Claim over $5,000 in bonuses from Bet365, BetMGM, BetRivers, Caesars Sportsbook, DraftKings and FanDuel "
+    ],
+    "gold_contexts": [
+      "The Eagles are looking to rebound against a Seahawks team that has been reeling even worse, losing four straight.",
+      "By the time the controversy was uncovered, the Astros were well into establishing a streak of successful years."
+    ]
+  },
+  {
+    "id": 55,
+    "query": "What company, recently scrutinized by European consumer groups for its ad-free subscription model's GDPR compliance and by EU regulators for content moderation during the Israel-Hamas war, also faces allegations of bias in suppressing Palestinian voices, as reported by TechCrunch?",
+    "question_type": "inference_query",
+    "ground_truth": "Meta",
+    "gold_facts": [
+      "“The company’s approach also raises concerns regarding the GDPR,” Pachl further noted.",
+      "Following a content moderation warning from European Union regulators earlier this week, Meta has published an overview of how its responding to risks on its social media platforms stemming from the Israel-Hamas war.",
+      "Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/19/meta-instagram-palestine-israel-shadowban-censorship-moderation-bias/",
+      "https://techcrunch.com/2023/10/13/meta-israel-hamas-war-response/",
+      "https://techcrunch.com/2023/11/29/beuc-cpc-meta-complaint/"
+    ],
+    "gold_titles": [
+      "European consumer groups band together to fight Meta’s self-serving ad-free sub — branding it ‘unfair’ and ‘illegal’",
+      "Meta says it’s prioritizing livestreaming checks during Israel-Hamas war",
+      "Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices"
+    ],
+    "gold_contexts": [
+      "“The company’s approach also raises concerns regarding the GDPR,” Pachl further noted.",
+      "Following a content moderation warning from European Union regulators earlier this week, Meta has published an overview of how its responding to risks on its social media platforms stemming from the Israel-Hamas war.",
+      "Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora."
+    ]
+  },
+  {
+    "id": 56,
+    "query": "Who is the individual facing a criminal trial as reported by TechCrunch, persuaded a former colleague from Jane Street to join his ventures as noted by Fortune, communicated his intentions regarding FTX's governance structure to Paradigm according to Cnbc | World Business News Leader, and is accused by the prosecution of committing fraud for personal gain as covered by TechCrunch?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "And after Bankman-Fried left Jane Street, the high-frequency trading firm where the former billionaire got his start in finance after MIT, he persuaded Yedidia to join him as a trader at Alameda and then as a developer at FTX.",
+      "During cross-examination, Huang said Paradigm pressed Bankman-Fried on the board issue and was told he didn't want investors as directors but he did plan on having a board with experts.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/",
+      "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html"
+    ],
+    "gold_titles": [
+      "SBF’s trial starts soon, but how did he — and FTX — get here?",
+      "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+      "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier"
+    ],
+    "gold_contexts": [
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "And after Bankman-Fried left Jane Street, the high-frequency trading firm where the former billionaire got his start in finance after MIT, he persuaded Yedidia to join him as a trader at Alameda and then as a developer at FTX.",
+      "During cross-examination, Huang said Paradigm pressed Bankman-Fried on the board issue and was told he didn't want investors as directors but he did plan on having a board with experts.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 57,
+    "query": "Which company, according to articles from TechCrunch and The Age, not only invested billions to secure its position as the default search engine but is also accused of manipulating search results for ad revenue maximization and harming news publishers' revenues through anticompetitive practices?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "Monday’s trial hearing revealed plenty of juicy tidbits, including the $26.3 billion Google spent making itself the default search engine across platforms in 2021, how Google tried to take it further and have Chrome preinstalled on iPhones and more.",
+      "She admits that she may have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theage.com.au/technology/is-google-search-better-than-the-rest-and-is-that-fair-20231012-p5ebsk.html?ref=rss&utm_medium=rss&utm_source=rss_technology",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "5 things we learned so far about the Google antitrust case",
+      "Is Google Search better than the rest? And is that fair?",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "Monday’s trial hearing revealed plenty of juicy tidbits, including the $26.3 billion Google spent making itself the default search engine across platforms in 2021, how Google tried to take it further and have Chrome preinstalled on iPhones and more.",
+      "She admits that she may have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 58,
+    "query": "What company, which is expected to focus on Macs and new chipsets at the Scary Fast event according to Engadget, is also known for protecting user privacy while partnering with Google, as reported by The Verge, and is recognized by TechCrunch for introducing products that refine and polish the lessons learned from competitors' failures, and enforces uniform terms through its store and payment system as further noted by The Verge?",
+    "question_type": "inference_query",
+    "ground_truth": "Apple",
+    "gold_facts": [
+      "But, if rumors are to be believed, Apple's focus during the Scary Fast event will be on Macs and a fresh batch of chipsets to power them.",
+      "Cue had two messages: Apple believes in protecting its users’ privacy, and it also believes in Google.",
+      "Apple has an established pattern of waiting, watching and learning from other companies’ failures, then blowing in with a refined and polished take that puts others to shame.",
+      "They use their store, their payments, they force developers to all have the same terms, they force OEMs and carriers to all have the same terms."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/19/8-predictions-for-ai-in-2024/",
+      "https://www.engadget.com/what-we-expect-at-apples-scary-fast-event-m3-powered-macbook-pros-and-new-imacs-191549274.html?src=rss",
+      "https://www.theverge.com/23996474/epic-tim-sweeney-interview-win-google-antitrust-lawsuit-district-court",
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google"
+    ],
+    "gold_titles": [
+      "Tim Sweeney on Epic’s victory royale over Google",
+      "What we expect at Apple's Scary Fast event: M3-powered MacBook Pros and new iMacs",
+      "8 predictions for AI in 2024",
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’"
+    ],
+    "gold_contexts": [
+      "But, if rumors are to be believed, Apple's focus during the Scary Fast event will be on Macs and a fresh batch of chipsets to power them.",
+      "Cue had two messages: Apple believes in protecting its users’ privacy, and it also believes in Google.",
+      "Apple has an established pattern of waiting, watching and learning from other companies’ failures, then blowing in with a refined and polished take that puts others to shame.",
+      "They use their store, their payments, they force developers to all have the same terms, they force OEMs and carriers to all have the same terms."
+    ]
+  },
+  {
+    "id": 59,
+    "query": "Which group of individuals can take advantage of hype around specific events to make money by placing wagers on scenarios such as whether a team will lead at the end of a certain quarter, as reported by Sporting News?",
+    "question_type": "inference_query",
+    "ground_truth": "Bettors",
+    "gold_facts": [
+      "You can also bet on team props, such as whether a team will lead at the end of a certain quarter or an over/under bet on the total number of points the team will score in the game.",
+      "For bettors, where there is hype, there's also an opportunity to make some money."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/prop-betting/eca08189bf4e5c58e02bfeda",
+      "https://www.sportingnews.com/us/nfl/news/best-chiefs-jets-prop-stars-bets-fanduel-kelce-swift-snf/581275901fe0e3011cdcb562"
+    ],
+    "gold_titles": [
+      "Prop Betting - What is a Prop Bet?",
+      "FanDuel 'Prop Stars' Picks: Best bets for Travis Kelce & Taylor Swift-inspired props for Chiefs-Jets Week 4"
+    ],
+    "gold_contexts": [
+      "You can also bet on team props, such as whether a team will lead at the end of a certain quarter or an over/under bet on the total number of points the team will score in the game.",
+      "For bettors, where there is hype, there's also an opportunity to make some money."
+    ]
+  },
+  {
+    "id": 60,
+    "query": "What is the name of the company that was discussed on TechCrunch for removing AI-created songs and introducing an AI-powered DJ feature, and was also mentioned on The Verge for achieving its first operating profit in a year, leading to a significant rise in its stock value?",
+    "question_type": "inference_query",
+    "ground_truth": "Spotify",
+    "gold_facts": [
+      "Spotify erased thousands of AI-crafted songs from its platform but also recently globally launched an AI-powered DJ that curates music for listeners while talking to them in a synthetic voice.",
+      "Spotify shareholders are thrilled with the company reporting an operating profit for the first time in a year, sending the stock up nearly 10 percent on the news."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/10/25/23931833/spotify-efficient-daniel-ek-rogan-cooper-ai",
+      "https://techcrunch.com/2023/10/06/creatives-across-industries-are-strategizing-together-around-ai-concerns/"
+    ],
+    "gold_titles": [
+      "Creatives across industries are strategizing together around AI concerns",
+      "The new, ‘efficient’ Spotify has a very different approach to podcasting"
+    ],
+    "gold_contexts": [
+      "Spotify erased thousands of AI-crafted songs from its platform but also recently globally launched an AI-powered DJ that curates music for listeners while talking to them in a synthetic voice.",
+      "Spotify shareholders are thrilled with the company reporting an operating profit for the first time in a year, sending the stock up nearly 10 percent on the news."
+    ]
+  },
+  {
+    "id": 61,
+    "query": "Did the article from The Verge about \"Hasbro's Jenga: Super Mario Edition\" and the article from Engadget about the '9th generation iPad' both report a discount on their respective products during the Black Friday sales on Amazon?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Hasbro’s Jenga: Super Mario Edition is selling for $14.99 ($7 off) at Amazon.",
+      "For a few hours during the Black Friday sales, the 9th generation iPad went as low as $229 at Amazon."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/23971355/black-friday-2023-tech-deals-under-25-cyber-monday",
+      "https://www.engadget.com/the-best-apple-cyber-monday-deals-of-2023-save-on-airpods-ipads-apple-watches-and-more-100030003.html?src=rss"
+    ],
+    "gold_titles": [
+      "The best Apple Cyber Monday deals of 2023: Save on AirPods, iPads, Apple Watches and more",
+      "The best Black Friday deals you can get for under $25"
+    ],
+    "gold_contexts": [
+      "Hasbro’s Jenga: Super Mario Edition is selling for $14.99 ($7 off) at Amazon.",
+      "For a few hours during the Black Friday sales, the 9th generation iPad went as low as $229 at Amazon."
+    ]
+  },
+  {
+    "id": 62,
+    "query": "Which company, known for its Prime-themed sale day as reported by Wired and its dominance in the e-reader space according to The Verge, experienced a 4 percent stock drop after an antitrust lawsuit reported by The Sydney Morning Herald and offers a life-changing opportunity for sellers as discussed by Cnbc | World Business News Leader?",
+    "question_type": "inference_query",
+    "ground_truth": "Amazon",
+    "gold_facts": [
+      "With the latest Amazon-created Prime-themed sale day behind us and Black Friday slowly approaching, the deals world feels a bit like Pippin waiting on the edge of battle.",
+      "Amazon tumbled 4 per cent after the Federal Trade Commission and 17 state attorneys general filed an antitrust lawsuit against it.",
+      "Amazon, one of the pioneers of the e-reader, has dominated the space for years with its ever-expanding Kindle lineup, which consists of several unique models with their own pros and cons.",
+      "“Selling on Amazon is a life-changing opportunity and the amount of sellers that throw stones at the platform is astounding,” one user wrote."
+    ],
+    "gold_urls": [
+      "https://www.wired.com/story/midweek-deals-october-19-2023/",
+      "https://www.theverge.com/21539047/best-amazon-kindle-deals",
+      "https://www.cnbc.com/2023/10/06/amazon-sellers-sound-off-on-the-ftcs-long-overdue-antitrust-case.html",
+      "https://www.smh.com.au/business/markets/asx-set-to-drop-as-wall-street-s-september-slump-deepens-20230927-p5e7v7.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+    ],
+    "gold_titles": [
+      "Amazon sellers sound off on the FTC's 'long-overdue' antitrust case",
+      "Here are the best Kindle deals right now",
+      "14 Best Deals: TVs, Keyboards, Mice, Chargers, and Earbuds",
+      "ASX set to drop as Wall Street’s September slump deepens"
+    ],
+    "gold_contexts": [
+      "With the latest Amazon-created Prime-themed sale day behind us and Black Friday slowly approaching, the deals world feels a bit like Pippin waiting on the edge of battle.",
+      "Amazon tumbled 4 per cent after the Federal Trade Commission and 17 state attorneys general filed an antitrust lawsuit against it.",
+      "Amazon, one of the pioneers of the e-reader, has dominated the space for years with its ever-expanding Kindle lineup, which consists of several unique models with their own pros and cons.",
+      "“Selling on Amazon is a life-changing opportunity and the amount of sellers that throw stones at the platform is astounding,” one user wrote."
+    ]
+  },
+  {
+    "id": 63,
+    "query": "Does the Sporting News article anticipate an impressive performance in the upcoming home game for Jordan Love, while the CBSSports.com article reflects on Kirk Cousins' performance in last week's game with only 13 Fantasy points?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Jordan Love appears to have turned a corner, meaning we should expect him to put on a show back at home.",
+      "That includes Kirk Cousins last week, who only threw 19 times in a win (and had two touchdowns but just 13 Fantasy points)."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/nfl/news/fanduel-picks-week-15-nfl-dfs-lineup-advice-daily-fantasy/ec0ab2947586908f262c7bcd",
+      "https://www.cbssports.com/fantasy/football/news/nfl-fantasy-football-week-5-lineup-decisions-starts-sits-sleepers-busts-to-know-for-every-game/"
+    ],
+    "gold_titles": [
+      "FanDuel Picks Week 15: Best NFL DFS lineup advice for daily fantasy football tournaments",
+      "NFL Fantasy Football Week 5 Lineup Decisions: Starts, Sits, Sleepers, Busts to know for every game"
+    ],
+    "gold_contexts": [
+      "Jordan Love appears to have turned a corner, meaning we should expect him to put on a show back at home.",
+      "That includes Kirk Cousins last week, who only threw 19 times in a win (and had two touchdowns but just 13 Fantasy points)."
+    ]
+  },
+  {
+    "id": 64,
+    "query": "Did the Yardbarker article describe Alex Verdugo's offensive performance as league-average, while the Sporting News article reported the San Francisco 49ers' offensive performance as strong, despite Christian McCaffrey not scoring?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "He’s coming off another league-average offensive showing, when he hit .264/.324/.421 with 13 home runs through 602 plate appearances.",
+      "The 49ers had a surprise offensive get-well game in Jacksonville with Brock Purdy leading the way and all his key supporting weapons doing damage, even without Christian McCaffrey scoring."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-lions-49ers-texans-jets-patriots/7b7ee6be935efc3c735d72ac",
+      "https://www.yardbarker.com/mlb/articles/top_25_mlb_offseason_trade_candidates/s1_13237_39530247"
+    ],
+    "gold_titles": [
+      "Top 25 MLB offseason trade candidates",
+      "NFL power rankings: Lions, 49ers level up; Texans jump Bengals, Bills; Jets, Patriots sink to bottom for Week 11"
+    ],
+    "gold_contexts": [
+      "He’s coming off another league-average offensive showing, when he hit .264/.324/.421 with 13 home runs through 602 plate appearances.",
+      "The 49ers had a surprise offensive get-well game in Jacksonville with Brock Purdy leading the way and all his key supporting weapons doing damage, even without Christian McCaffrey scoring."
+    ]
+  },
+  {
+    "id": 65,
+    "query": "Does the CBSSports.com article suggest that the Minnesota Vikings' passing play percentage in Week 4 was lower than in previous weeks, while the Sporting News articles, both regarding the Minnesota Vikings, indicate a strong defensive performance and consistent offensive results under Josh Dobbs' leadership compared to Kirk Cousins'?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Week 4 was the first time all year the Vikings DIDN'T throw the ball on at least 69% of their snaps.",
+      "The Bears' defense is all over the Vikings tonight, and Minnesota can't get out of its own way.",
+      "The new man on the Vikings, Josh Dobbs, keeps producing the same results they were enjoying offensively with Kirk Cousins, thanks to more help from the running game for Kevin O'Connell and the defense overall under Brian Flores."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-lions-49ers-texans-jets-patriots/7b7ee6be935efc3c735d72ac",
+      "https://www.sportingnews.com/us/nfl/news/bears-vikings-live-score-highlights-monday-night-football/9e0ddaf702f99e7aec9645db",
+      "https://www.cbssports.com/fantasy/football/news/nfl-fantasy-football-week-5-lineup-decisions-starts-sits-sleepers-busts-to-know-for-every-game/"
+    ],
+    "gold_titles": [
+      "NFL Fantasy Football Week 5 Lineup Decisions: Starts, Sits, Sleepers, Busts to know for every game",
+      "NFL power rankings: Lions, 49ers level up; Texans jump Bengals, Bills; Jets, Patriots sink to bottom for Week 11",
+      "Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game"
+    ],
+    "gold_contexts": [
+      "Week 4 was the first time all year the Vikings DIDN'T throw the ball on at least 69% of their snaps.",
+      "The Bears' defense is all over the Vikings tonight, and Minnesota can't get out of its own way.",
+      "The new man on the Vikings, Josh Dobbs, keeps producing the same results they were enjoying offensively with Kirk Cousins, thanks to more help from the running game for Kevin O'Connell and the defense overall under Brian Flores."
+    ]
+  },
+  {
+    "id": 66,
+    "query": "Which football club, recently discussed in articles from 'The Guardian', 'The Roar | Sports Writers Blog', and 'BBC News - Entertainment & Arts', had a significant change in league position due to a points penalty after a series of wins, and is recognized for its history and community importance as emphasized by Farhad Moshiri following an introduction by its late chairman Bill Kenwright?",
+    "question_type": "inference_query",
+    "ground_truth": "Everton Football Club",
+    "gold_facts": [
+      "After a run of six wins in nine games in all competitions, that had lifted Everton to 14th in the table prior to being plunged back to 19th, their resolve to maintain momentum and haul the club out of danger was relayed to the manager at Friday’s meeting.",
+      "“Without those 10 points, we’d be in an amazing position,” said Toffees boss Sean Dyche.",
+      "\"He told me about this incredible club, a club that not only has history and heritage but was also a beating heart of our community and for that I will always be grateful."
+    ],
+    "gold_urls": [
+      "https://www.theroar.com.au/2023/12/08/ange-aghast-as-spurs-suffer-unbelievable-west-ham-turnaround-with-two-of-the-worst-goals-youll-see/",
+      "https://www.bbc.co.uk/sport/football/67203234?at_medium=RSS&at_campaign=KARANGA",
+      "https://www.theguardian.com/football/2023/nov/24/everton-players-and-fans-will-be-fired-up-by-points-penalty-asserts-sean-dyche"
+    ],
+    "gold_titles": [
+      "Ange aghast as Spurs suffer ‘unbelievable’ West Ham turnaround – with two of the worst goals you’ll see",
+      "Everton players and fans will be fired up by points penalty, asserts Sean Dyche",
+      "Theatre producer and Everton chairman Kenwright dies"
+    ],
+    "gold_contexts": [
+      "After a run of six wins in nine games in all competitions, that had lifted Everton to 14th in the table prior to being plunged back to 19th, their resolve to maintain momentum and haul the club out of danger was relayed to the manager at Friday’s meeting.",
+      "“Without those 10 points, we’d be in an amazing position,” said Toffees boss Sean Dyche.",
+      "\"He told me about this incredible club, a club that not only has history and heritage but was also a beating heart of our community and for that I will always be grateful."
+    ]
+  },
+  {
+    "id": 67,
+    "query": "Which institution, featured in articles from both 'Fortune' and 'The Sydney Morning Herald', has taken an aggressive stance on adjusting interest rates in response to economic data and inflation, particularly influencing the housing market reminiscent of the 1980s?",
+    "question_type": "inference_query",
+    "ground_truth": "Federal Reserve",
+    "gold_facts": [
+      "Back then, just like today, home prices had boomed for years before Fed officials were ultimately forced to hike interest rates aggressively in an attempt to fight inflation.",
+      "Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy."
+    ],
+    "gold_urls": [
+      "https://www.smh.com.au/business/markets/asx-set-to-open-lower-as-wall-street-closes-september-with-more-losses-20231002-p5e8zn.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+      "https://fortune.com/2023/10/06/home-price-outlook-bank-of-america-housing-recession-turbulence-1980s-not-2008/"
+    ],
+    "gold_titles": [
+      "ASX set to open lower as Wall Street closes September with more losses",
+      "Buckle up for more ‘turbulence’ in the housing market, BofA says—it’s a housing recession, 1980s style"
+    ],
+    "gold_contexts": [
+      "Back then, just like today, home prices had boomed for years before Fed officials were ultimately forced to hike interest rates aggressively in an attempt to fight inflation.",
+      "Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy."
+    ]
+  },
+  {
+    "id": 68,
+    "query": "Does the article from Wired suggest that Sony headphones do not offer the best value in their class during the Walmart Cyber Monday Deals, while the article from Music Business Worldwide indicates that Artists are seeking deals that offer more control and better economics, or do both articles suggest a common trend in seeking value and control in their respective fields?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "With this sale, they offer some of the best value in their class from one of the top names in the business.",
+      "Beyond that, artists today are also much more conscious of their career trajectory and look for better deals, with more freedom, more transparency, and more options."
+    ],
+    "gold_urls": [
+      "https://www.musicbusinessworldwide.com/latin-artists-have-been-paving-the-way-for-deals-that-offer-more-control-transparency-and-better-economics/",
+      "https://www.wired.com/story/best-walmart-cyber-monday-deals-2023/"
+    ],
+    "gold_titles": [
+      "‘Latin artists have been paving the way for deals that offer more control, transparency, and better economics.’",
+      "These Are Our Favorite Walmart Cyber Monday Deals"
+    ],
+    "gold_contexts": [
+      "With this sale, they offer some of the best value in their class from one of the top names in the business.",
+      "Beyond that, artists today are also much more conscious of their career trajectory and look for better deals, with more freedom, more transparency, and more options."
+    ]
+  },
+  {
+    "id": 69,
+    "query": "Which company, recently scrutinized by TechCrunch for both its antitrust legal defense involving document disclosure and the alleged harm its AI has caused to news publishers' revenue, also claims that its new generative AI model Gemini has capabilities that rival or exceed those of OpenAI's models?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.",
+      "Epic will also suggest that Google hid items from discovery by allowing execs and employees to have “off the record” chats, but Google will counter this as well, saying it has provided the court with thousands of chat logs and millions of documents.",
+      "Google compared the performance of Gemini Pro to GPT-4’s predecessor, GPT-3.5, a model that’s around a year old.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+      "https://techcrunch.com/2023/11/06/what-to-know-about-fortnite-maker-epic-games-antitrust-battle-with-google-starting-today/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Early impressions of Google’s Gemini aren’t great",
+      "What to know about Fortnite maker Epic Games’ antitrust battle with Google, starting today",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.",
+      "Epic will also suggest that Google hid items from discovery by allowing execs and employees to have “off the record” chats, but Google will counter this as well, saying it has provided the court with thousands of chat logs and millions of documents.",
+      "Google compared the performance of Gemini Pro to GPT-4’s predecessor, GPT-3.5, a model that’s around a year old.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 70,
+    "query": "Who is the individual associated with FTX whose alleged fraudulent activities, including the misuse of customer funds and misleading traders about withdrawal limits, are reported by sources such as Fortune, The Verge, and TechCrunch to have been motivated by a desire for wealth, power, and influence?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "But “all of that, all of it, was built on lies,” Rehn declared to the jury.",
+      "Wang testified that he heard Bankman-Fried tell another trader that it was okay to continue withdrawing money from the account as long as the amount was less than FTX’s total trading revenue.",
+      "It was Bankman-Fried’s decision, she said, as he was the CEO of FTX.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/10/26/23931777/ftx-sam-bankman-fried-prosecution-case-friends-family",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://www.theverge.com/2023/10/10/23912036/sam-bankman-fried-ftx-caroline-ellison-alameda-research",
+      "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/"
+    ],
+    "gold_titles": [
+      "In the end, the FTX trial was about the friends screwed along the way",
+      "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "Sam Bankman-Fried was a terrible boyfriend"
+    ],
+    "gold_contexts": [
+      "But “all of that, all of it, was built on lies,” Rehn declared to the jury.",
+      "Wang testified that he heard Bankman-Fried tell another trader that it was okay to continue withdrawing money from the account as long as the amount was less than FTX’s total trading revenue.",
+      "It was Bankman-Fried’s decision, she said, as he was the CEO of FTX.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 71,
+    "query": "Did CBSSports.com change its reporting on the performance of Jessica Andrade by November 11, 2023, stating she has suffered two submission losses during her current three-fight winning streak?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "These were just to name a few; over the years, Canelo has fought in increasingly profitable bouts.",
+      "Andrade has four submission losses in her career, two of which came during her current three-fight skid."
+    ],
+    "gold_urls": [
+      "https://www.essentiallysports.com/boxing-news-perspective-potential-conor-mcgregor-fight-could-help-canelo-alvarez-come-a-step-closer-to-surpass-floyd-mayweathers-net-worth-and-his-billionaire-status/",
+      "https://www.cbssports.com/mma/news/ufc-295-predictions-best-bets-odds-tom-aspinall-mackenzie-dern-among-top-picks-to-consider/"
+    ],
+    "gold_titles": [
+      "UFC 295 predictions, best bets, odds: Tom Aspinall, Mackenzie Dern among top picks to consider",
+      "Potential Conor McGregor Fight Could Help Canelo Alvarez Come a Step Closer to Surpass Floyd Mayweather’s Net Worth and His Billionaire Status"
+    ],
+    "gold_contexts": [
+      "These were just to name a few; over the years, Canelo has fought in increasingly profitable bouts.",
+      "Andrade has four submission losses in her career, two of which came during her current three-fight skid."
+    ]
+  },
+  {
+    "id": 72,
+    "query": "Which company, reported by The Verge and TechCrunch, has been associated with altering the internet's appearance, influencing Android app distribution and in-app payment systems, being the sole valid search engine service option for a major tech competitor, and is accused of harming news publishers' revenues through anticompetitive practices?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "For all the other benefits they get from Android, Google could solve this problem today if they wanted to.",
+      "“Certainly there wasn’t a valid alternative to Google at the time,” Cue said.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/features/23931789/seo-search-engine-optimization-experts-google-results",
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google",
+      "https://www.theverge.com/23996474/epic-tim-sweeney-interview-win-google-antitrust-lawsuit-district-court",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Tim Sweeney on Epic’s victory royale over Google",
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+      "The people who ruined the internet",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "For all the other benefits they get from Android, Google could solve this problem today if they wanted to.",
+      "“Certainly there wasn’t a valid alternative to Google at the time,” Cue said.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 73,
+    "query": "Between the report from Sporting News on September 26, 2023, and the report from CBSSports.com, was there consistency in the promotional offers reported for new customers at Caesars Sportsbook?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/vermont-sportsbook-promos/b4779ea9b7172cc57a201b0f",
+      "https://www.cbssports.com/general/news/2023-kentucky-online-sports-betting-sites-best-legal-sportsbooks-promos-bonuses-mobile-apps-how-to-bet/"
+    ],
+    "gold_titles": [
+      "Vermont Sportsbook Promos and Sports Betting Launch News",
+      "2023 Kentucky online sports betting sites: Best legal sportsbooks, promos, bonuses, mobile apps, how to bet"
+    ],
+    "gold_contexts": [
+      "New customers can get up to $1000 in bonus bets if they lose their first bet.",
+      "We expect Caesars to offer the same offer in VT is has elsewhere, with new sign-ups eligible to receive up to a $1,000 Bonus Bet if their first bet loses."
+    ]
+  },
+  {
+    "id": 74,
+    "query": "Does the Polygon article suggest that Martin Scorsese has less autonomy in his filmmaking choices compared to earlier in his career, while The Independent - Life and Style article indicates that he has previously engaged with newer media platforms like TikTok through his daughter's videos?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "This century has seen Scorsese zigging and zagging as always, but because he’s following his own varied interests, not because he’s moving from compromise to compromise, as he once had to in order to continue working.",
+      "This isn’t the first time Scorsese has made a special appearance in one of his daughter’s TikTok videos."
+    ],
+    "gold_urls": [
+      "https://www.polygon.com/23929489/martin-scorsese-best-movies-killers-flower-moon-career",
+      "https://www.independent.co.uk/life-style/martin-scorsese-daughter-tiktok-internet-slang-b2427269.html"
+    ],
+    "gold_titles": [
+      "Martin Scorsese’s late-stage career has proved Quentin Tarantino wrong",
+      "Martin Scorsese gets quizzed by his daughter on internet slang"
+    ],
+    "gold_contexts": [
+      "This century has seen Scorsese zigging and zagging as always, but because he’s following his own varied interests, not because he’s moving from compromise to compromise, as he once had to in order to continue working.",
+      "This isn’t the first time Scorsese has made a special appearance in one of his daughter’s TikTok videos."
+    ]
+  },
+  {
+    "id": 75,
+    "query": "Has the portrayal of Sam Bankman-Fried's legal situation in TechCrunch articles changed between the report published on October 2, 2023, and the one published on October 7, 2023?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head.",
+      "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://techcrunch.com/2023/10/02/sbf-60-minutes/"
+    ],
+    "gold_titles": [
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run"
+    ],
+    "gold_contexts": [
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head.",
+      "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy."
+    ]
+  },
+  {
+    "id": 76,
+    "query": "Between the Sporting News report on the Minnesota Vikings' offensive performance published on November 13, 2023, and the Sporting News report on the Minnesota Vikings' strategic options during the 'Monday Night Football' game published on November 27, 2023, was there no change in the reporting on the team's ability to influence the game's outcome?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "The new man on the Vikings, Josh Dobbs, keeps producing the same results they were enjoying offensively with Kirk Cousins, thanks to more help from the running game for Kevin O'Connell and the defense overall under Brian Flores.",
+      "11:03 p.m. — The Vikings are using their two timeouts, but there isn't much they'll be able to do once this hits fourth down."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-lions-49ers-texans-jets-patriots/7b7ee6be935efc3c735d72ac",
+      "https://www.sportingnews.com/us/nfl/news/bears-vikings-live-score-highlights-monday-night-football/9e0ddaf702f99e7aec9645db"
+    ],
+    "gold_titles": [
+      "NFL power rankings: Lions, 49ers level up; Texans jump Bengals, Bills; Jets, Patriots sink to bottom for Week 11",
+      "Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game"
+    ],
+    "gold_contexts": [
+      "The new man on the Vikings, Josh Dobbs, keeps producing the same results they were enjoying offensively with Kirk Cousins, thanks to more help from the running game for Kevin O'Connell and the defense overall under Brian Flores.",
+      "11:03 p.m. — The Vikings are using their two timeouts, but there isn't much they'll be able to do once this hits fourth down."
+    ]
+  },
+  {
+    "id": 77,
+    "query": "Does 'The Age' article suggest that the co-founders of Anthropic made no attempt to remove Sam Altman from OpenAI, while the 'Fortune' article implies that Sam Altman's departure from OpenAI was unexpected and not initiated by him?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "“There was no attempt to remove Sam Altman from OpenAI by the co-founders of Anthropic,” said an Anthropic spokesperson, Sally Aldous.",
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran."
+    ],
+    "gold_urls": [
+      "https://www.theage.com.au/business/entrepreneurship/how-ego-and-fear-fuelled-the-rise-of-artificial-intelligence-20231205-p5ep7j.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+      "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/"
+    ],
+    "gold_titles": [
+      "How ego and fear fuelled the rise of artificial intelligence",
+      "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'"
+    ],
+    "gold_contexts": [
+      "“There was no attempt to remove Sam Altman from OpenAI by the co-founders of Anthropic,” said an Anthropic spokesperson, Sally Aldous.",
+      "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran."
+    ]
+  },
+  {
+    "id": 78,
+    "query": "Between the TechCrunch article published on October 31, 2023, regarding Google's financial strategies to maintain its default search engine status, and the TechCrunch article on November 13, 2023, covering similar aspects of Google's expenditures for default search engine positioning, was there a discrepancy in the reported amount Google spent in 2021?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "In our last roundup, we learned how Google spent $26.3 billion in 2021 making itself the default search engine across platforms and how Google tried to have Chrome preinstalled on iPhones.",
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+      "https://techcrunch.com/2023/11/13/more-from-the-us-v-google-trial-vertical-search-pre-installs-and-the-case-of-firefox-yahoo/",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo",
+      "5 things we learned so far about the Google antitrust case",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "In our last roundup, we learned how Google spent $26.3 billion in 2021 making itself the default search engine across platforms and how Google tried to have Chrome preinstalled on iPhones.",
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 79,
+    "query": "Does the Sporting News article credit Will Lutz with making a successful field goal, while The New York Times article discusses Connor Bedard's efforts to understand goalies, indicating a focus on different aspects of performance in football and hockey respectively?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "10:34 p.m.: FIELD GOAL — Will Lutz buries his fourth field goal of the day, this time from 37 yards.",
+      "While goalies are trying to figure out Bedard, he’s been putting in the time to do the same with them."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/nfl/news/vikings-broncos-score-highlights-sunday-night-football/769a666fb9639b096c22b356",
+      "https://theathletic.com/5028179/2023/11/16/blackhawks-connor-bedard-shot/"
+    ],
+    "gold_titles": [
+      "Vikings vs. Broncos live score, updates, highlights from NFL 'Sunday Night Football' game",
+      "He’s Hockey’s Brightest Young Star. This Is What Makes His Shot So Special."
+    ],
+    "gold_contexts": [
+      "10:34 p.m.: FIELD GOAL — Will Lutz buries his fourth field goal of the day, this time from 37 yards.",
+      "While goalies are trying to figure out Bedard, he’s been putting in the time to do the same with them."
+    ]
+  },
+  {
+    "id": 80,
+    "query": "Who is the individual under 30, once considered the richest in that age group according to TechCrunch, who is now facing a criminal trial on charges including fraud and conspiracy, and has pleaded not guilty, with allegations of using fraudulent means for gaining wealth, power, and influence?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "He was the richest person in the world under 30 [and] he was going to spend it to save humanity from extinction,” he said.",
+      "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://techcrunch.com/2023/10/02/sbf-60-minutes/"
+    ],
+    "gold_titles": [
+      "SBF’s trial starts soon, but how did he — and FTX — get here?",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run"
+    ],
+    "gold_contexts": [
+      "The highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy.",
+      "He was the richest person in the world under 30 [and] he was going to spend it to save humanity from extinction,” he said.",
+      "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 81,
+    "query": "Does the 'Live Science: The Most Interesting Articles' article on the impact of warmer water on aquatic organisms' metabolism and oxygen consumption agree with the 'Live Science: The Most Interesting Articles' article on organisms during the Permian-Triassic boundary regarding the effects of temperature and oxygen levels on organism health, or do they present differing outcomes?",
+    "question_type": "comparison_query",
+    "ground_truth": "Agree",
+    "gold_facts": [
+      "When water is warmer, the metabolism of things living in the water runs faster and they use up oxygen more quickly, so that makes the problem even worse.",
+      "The combination of greenhouse warming and low oxygen would have led to widespread hypoxia — a state where organisms simply cannot take in enough oxygen to support metabolism."
+    ],
+    "gold_urls": [
+      "https://www.livescience.com/animals/extinct-species/they-seemed-primed-to-take-over-how-the-great-dying-doomed-the-beast-tooth-and-set-the-stage-for-the-dawn-of-the-dinosaurs",
+      "https://www.livescience.com/planet-earth/rivers-oceans/we-know-far-more-about-the-deep-ocean-than-the-moon-or-mars-says-explorer-jon-copley"
+    ],
+    "gold_titles": [
+      "'They seemed primed to take over': How the Great Dying doomed the 'beast tooth' and set the stage for the dawn of the dinosaurs",
+      "'We know far more about the deep ocean than the moon or Mars,' says explorer Jon Copley"
+    ],
+    "gold_contexts": [
+      "When water is warmer, the metabolism of things living in the water runs faster and they use up oxygen more quickly, so that makes the problem even worse.",
+      "The combination of greenhouse warming and low oxygen would have led to widespread hypoxia — a state where organisms simply cannot take in enough oxygen to support metabolism."
+    ]
+  },
+  {
+    "id": 82,
+    "query": "Does 'The Verge' claim that Google has the ability to resolve issues related to Android app distribution and in-app payment systems, while 'TechCrunch' accuses Google of anticompetitive behavior towards news publishers, indicating a difference in Google's impact on different industries?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "For all the other benefits they get from Android, Google could solve this problem today if they wanted to.",
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google",
+      "https://www.theverge.com/23996474/epic-tim-sweeney-interview-win-google-antitrust-lawsuit-district-court",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Tim Sweeney on Epic’s victory royale over Google",
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "For all the other benefits they get from Android, Google could solve this problem today if they wanted to.",
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 83,
+    "query": "Does the Polygon Diablo 4 guide for Sorcerer builds in season 2 provide simplified versions of the builds in a similar manner to how the Polygon Diablo 4 guide for Barbarian builds does for the same season?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "In this Diablo 4 guide, we’ve gathered and simplified the best Diablo 4 Sorcerer builds for season 2.",
+      "In this Diablo 4 guide, we’ve gathered and simplified the best Diablo 4 Barbarian builds for season 2."
+    ],
+    "gold_urls": [
+      "https://www.polygon.com/23654868/barbarian-best-build-skills",
+      "https://www.polygon.com/diablo-4-guides/23653283/sorcerer-best-build-skills"
+    ],
+    "gold_titles": [
+      "The best Sorcerer builds and skills in Diablo 4",
+      "The best Barbarian builds and skills in Diablo 4"
+    ],
+    "gold_contexts": [
+      "In this Diablo 4 guide, we’ve gathered and simplified the best Diablo 4 Sorcerer builds for season 2.",
+      "In this Diablo 4 guide, we’ve gathered and simplified the best Diablo 4 Barbarian builds for season 2."
+    ]
+  },
+  {
+    "id": 84,
+    "query": "Does the Fortune article attribute the cause of the worst war in Israel in 50 years to actions taken by Israel, while the TechCrunch article focuses on Paddy Cosgrave's public fight regarding the support for Israel in the conflict?",
+    "question_type": "comparison_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "On Saturday, the Islamic militant group Hamas launched an unprecedented attack on Israel, resulting in the worst war the region has seen in 50 years.",
+      "Founders, investors and others from the technology community in Israel have gone ballistic over comments made by the founder and figurehead of Web Summit, Paddy Cosgrave, related to the fighting underway across Israel and Gaza, specifically his criticism of Israel’s retaliatory actions."
+    ],
+    "gold_urls": [
+      "https://fortune.com/2023/10/10/gen-z-disturbing-images-social-media-digital-native-israel-hamas-war/",
+      "https://techcrunch.com/2023/10/16/websummit-derailed-by-founders-public-fight-with-those-supporting-israel-in-hamas-conflict/"
+    ],
+    "gold_titles": [
+      "WebSummit derailed by founder’s public fight with those supporting Israel in Hamas conflict",
+      "Gen Z just saw the worst war in Israel in 50 years break out all over the internet, but they were raised on 'disturbing images'"
+    ],
+    "gold_contexts": [
+      "On Saturday, the Islamic militant group Hamas launched an unprecedented attack on Israel, resulting in the worst war the region has seen in 50 years.",
+      "Founders, investors and others from the technology community in Israel have gone ballistic over comments made by the founder and figurehead of Web Summit, Paddy Cosgrave, related to the fighting underway across Israel and Gaza, specifically his criticism of Israel’s retaliatory actions."
+    ]
+  },
+  {
+    "id": 85,
+    "query": "Who is the individual under 30, previously likened to a notable investor by some but not by TechCrunch, accused of misusing a billion dollars of customer funds from a cryptocurrency exchange, and has faced allegations of fraud with the intent of gaining wealth, power, and influence, as reported by TechCrunch and The Verge?",
+    "question_type": "inference_query",
+    "ground_truth": "Sam Bankman-Fried",
+    "gold_facts": [
+      "Bankman-Fried was even compared to Warren Buffet and many called him the white horse of crypto (TechCrunch never did, for what it’s worth).",
+      "It was Bankman-Fried’s decision, she said, as he was the CEO of FTX.",
+      "He was the richest person in the world under 30 [and] he was going to spend it to save humanity from extinction,” he said.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+      "https://www.theverge.com/2023/10/10/23912036/sam-bankman-fried-ftx-caroline-ellison-alameda-research",
+      "https://techcrunch.com/2023/10/02/sbf-60-minutes/"
+    ],
+    "gold_titles": [
+      "SBF’s trial starts soon, but how did he — and FTX — get here?",
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "Sam Bankman-Fried was a terrible boyfriend",
+      "SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run"
+    ],
+    "gold_contexts": [
+      "Bankman-Fried was even compared to Warren Buffet and many called him the white horse of crypto (TechCrunch never did, for what it’s worth).",
+      "It was Bankman-Fried’s decision, she said, as he was the CEO of FTX.",
+      "He was the richest person in the world under 30 [and] he was going to spend it to save humanity from extinction,” he said.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 86,
+    "query": "Does 'The New York Times' article suggest that Connor Bedard has the potential to dominate in the NHL, while the 'Sporting News' article indicates that the USC basketball team has the potential to become a National Championship contender, or do both articles suggest a similar potential for their respective subjects?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "“It’s not the NHL that he was playing in the last few years,” Davidson said, “but the level of performance and how he could control a game and dominate a game in junior — it indicated he was going to be able to do that at some point in the NHL.",
+      "They’re listed as high as to win the National Championship depending on where you shop, so there’s definitely an opportunity to cash in on them if you’re bullish on their ability to improve and blossom into a title contender."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/usc-basketball-futures-odds-bronny-james-debut/1c11465b6bc450ba68c353e1",
+      "https://theathletic.com/5028179/2023/11/16/blackhawks-connor-bedard-shot/"
+    ],
+    "gold_titles": [
+      "USC basketball futures odds to win Pac-12, NCAA tourney ahead of Bronny James collegiate debut",
+      "He’s Hockey’s Brightest Young Star. This Is What Makes His Shot So Special."
+    ],
+    "gold_contexts": [
+      "“It’s not the NHL that he was playing in the last few years,” Davidson said, “but the level of performance and how he could control a game and dominate a game in junior — it indicated he was going to be able to do that at some point in the NHL.",
+      "They’re listed as high as to win the National Championship depending on where you shop, so there’s definitely an opportunity to cash in on them if you’re bullish on their ability to improve and blossom into a title contender."
+    ]
+  },
+  {
+    "id": 87,
+    "query": "Between the report from CBSSports.com published on October 12, 2023, concerning Taylor Swift's rumored romance with Travis Kelce, and the report from The Independent - Life and Style published on December 6, 2023, about Taylor Swift's relationship with Travis Kelce, was there a change in the reporting of Taylor Swift's relationship status?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Since it was uploaded, the video has garnered over 2.7 million views and 5,952 comments — one written by Taylor Swift herself.",
+      "The game is taking place at Arrowhead Stadium, where Swift has performed herself and attended a game before.",
+      "Now, Swift has shared that she has nothing to hide in her new relationship with Kelce."
+    ],
+    "gold_urls": [
+      "https://www.cbssports.com/nfl/news/taylor-swift-travis-kelce-timeline-everything-to-know-about-rumored-romance-between-pop-star-chiefs-te/",
+      "https://www.independent.co.uk/life-style/taylor-swift-time-person-of-the-year-b2459419.html",
+      "https://www.foxnews.com/lifestyle/young-taylor-swift-fans-go-viral-struggling-open-stars-cd-making-me-laugh"
+    ],
+    "gold_titles": [
+      "Taylor Swift-Travis Kelce timeline: Everything to know about rumored romance between pop star, Chiefs TE",
+      "Taylor Swift is Time’s Person of the Year",
+      "Young Taylor Swift fans go viral for struggling to open the star's CD: 'Making me laugh'"
+    ],
+    "gold_contexts": [
+      "Since it was uploaded, the video has garnered over 2.7 million views and 5,952 comments — one written by Taylor Swift herself.",
+      "The game is taking place at Arrowhead Stadium, where Swift has performed herself and attended a game before.",
+      "Now, Swift has shared that she has nothing to hide in her new relationship with Kelce."
+    ]
+  },
+  {
+    "id": 88,
+    "query": "Between the TechCrunch report on Sam Bankman-Fried published on October 6, 2023, and the TechCrunch report on Sam Bankman-Fried published on October 7, 2023, was there consistency in the portrayal of Sam Bankman-Fried's actions related to the FTX collapse?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "The second week of the trial’s standout testimony came from Alameda Research’s former CEO Caroline Ellison, who claimed she took $14 billion from customers to repay debts to lenders, using them as a line of credit under the instruction of SBF.",
+      "Because FTX had grown so much, he could no longer run both companies, he said.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/10/27/23935683/sam-bankman-fried-ftx-fraud-direct-testimony-jury",
+      "https://techcrunch.com/2023/10/06/sbf-trial-the-latest-updates-from-the-ftx-collapses-courtroom-drama/",
+      "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/"
+    ],
+    "gold_titles": [
+      "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+      "SBF Trial: The latest updates from the FTX collapse’s courtroom drama",
+      "The jury finally hears from Sam Bankman-Fried"
+    ],
+    "gold_contexts": [
+      "The second week of the trial’s standout testimony came from Alameda Research’s former CEO Caroline Ellison, who claimed she took $14 billion from customers to repay debts to lenders, using them as a line of credit under the instruction of SBF.",
+      "Because FTX had grown so much, he could no longer run both companies, he said.",
+      "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+    ]
+  },
+  {
+    "id": 89,
+    "query": "Which company, according to articles from TechCrunch and The Age, has not only invested billions to remain the default search engine on various devices but is also accused of manipulating search results for ad revenue and harming news publishers' revenues through anticompetitive practices?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "She admits that she may have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theage.com.au/technology/is-google-search-better-than-the-rest-and-is-that-fair-20231012-p5ebsk.html?ref=rss&utm_medium=rss&utm_source=rss_technology",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+      "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/"
+    ],
+    "gold_titles": [
+      "5 things we learned so far about the Google antitrust case",
+      "Is Google Search better than the rest? And is that fair?",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports.",
+      "She admits that she may have misinterpreted the evidence, but maintains that Google manipulates Search to maximise ad revenue.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 90,
+    "query": "Do the articles from Sporting News on 'Line Shopping in Sports Betting' and 'NBA Rookie of the Year Odds' both agree that Sportsbooks adjust their practices (profit from odds and lines, and tighten betting lines) based on certain conditions, or do they present different strategies used by Sportsbooks?",
+    "question_type": "comparison_query",
+    "ground_truth": "Agree",
+    "gold_facts": [
+      "That allows sportsbooks to earn the profit built into the odds and lines without worrying about which side wins.",
+      "From there, you can claim your welcome bonus, which can come in many forms (be sure to read the requirements of any welcome bonus before using it).",
+      "But sportsbooks are also gathering this information, and they begin to tighten the NBA Rookie of the Year lines in response."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/nba-betting-sites/dba1ce5e986e58a12cacafd6",
+      "https://www.sportingnews.com/us/betting/news/nba-roty-odds/7af3a635d324b28ff4c554fd",
+      "https://www.sportingnews.com/us/betting/news/line-shopping/0f917db9336b2772ba044571"
+    ],
+    "gold_titles": [
+      "The Best NBA Betting Sites and Apps for the 2023-24 Season",
+      "NBA Rookie of the Year Odds - Wembanyama the early favorite",
+      "Line Shopping in Sports Betting - How to Find the Best Odds"
+    ],
+    "gold_contexts": [
+      "That allows sportsbooks to earn the profit built into the odds and lines without worrying about which side wins.",
+      "From there, you can claim your welcome bonus, which can come in many forms (be sure to read the requirements of any welcome bonus before using it).",
+      "But sportsbooks are also gathering this information, and they begin to tighten the NBA Rookie of the Year lines in response."
+    ]
+  },
+  {
+    "id": 91,
+    "query": "Has the approach of Sportsbooks in adjusting betting lines and odds, as reported by Sporting News after October 4, 2023, and before November 1, 2023, remained consistent?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "But sportsbooks are also gathering this information, and they begin to tighten the NBA Rookie of the Year lines in response.",
+      "If a significant amount of money is being placed on one team or participant, sportsbooks might adjust the odds to balance their liability."
+    ],
+    "gold_urls": [
+      "https://www.sportingnews.com/us/betting/news/moneyline-betting/d3a60119341b3da02f1fb1ae",
+      "https://www.sportingnews.com/us/betting/news/nba-roty-odds/7af3a635d324b28ff4c554fd"
+    ],
+    "gold_titles": [
+      "Moneyline Betting - What is the Moneyline and How Does it Work?",
+      "NBA Rookie of the Year Odds - Wembanyama the early favorite"
+    ],
+    "gold_contexts": [
+      "But sportsbooks are also gathering this information, and they begin to tighten the NBA Rookie of the Year lines in response.",
+      "If a significant amount of money is being placed on one team or participant, sportsbooks might adjust the odds to balance their liability."
+    ]
+  },
+  {
+    "id": 92,
+    "query": "Does the 'Fortune' article suggest that 'Fifth Third 1.67% Card' holders can redeem points for statement credits in the same way that 'Fortune' indicates 'American Express Cash Magnet® cardholders' can redeem cash back rewards for statement credits?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "When you earn points with the Fifth Third 1.67% Card, you can use them toward a statement credit on your card to offset your balance.",
+      "If you have the American Express Cash Magnet® card, you can redeem your cash back rewards for statement credits to your account."
+    ],
+    "gold_urls": [
+      "https://fortune.com/recommends/credit-cards/fifth-third-1-67-cash-back-card-review/",
+      "https://fortune.com/recommends/credit-cards/american-express-cash-magnet-card-review/"
+    ],
+    "gold_titles": [
+      "Fifth Third 1.67% Cash/Back Card: One of the simplest cash back credit cards with an above-average return",
+      "American Express Cash Magnet® Card review: a simple, no-nonsense cash back card"
+    ],
+    "gold_contexts": [
+      "When you earn points with the Fifth Third 1.67% Card, you can use them toward a statement credit on your card to offset your balance.",
+      "If you have the American Express Cash Magnet® card, you can redeem your cash back rewards for statement credits to your account."
+    ]
+  },
+  {
+    "id": 93,
+    "query": "Between the TechCrunch report on Meta's moderation bias problem suppressing Palestinian voices published on October 19, 2023, and the TechCrunch report on Meta's perfect compliance with the Children’s Online Privacy Protection Act published on November 27, 2023, was there a change in the nature of issues reported concerning Meta's platform practices?",
+    "question_type": "temporal_query",
+    "ground_truth": "no",
+    "gold_facts": [
+      "Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora.",
+      "In one respect at least, however, the documentation obtained by the attorneys general of 42 states is quite specific, “and it is damning,” as AG Rob Bonta of California put it."
+    ],
+    "gold_urls": [
+      "https://techcrunch.com/2023/10/19/meta-instagram-palestine-israel-shadowban-censorship-moderation-bias/",
+      "https://techcrunch.com/2023/11/27/meta-turned-a-blind-eye-to-kids-on-its-platforms-for-years-unredacted-lawsuit-alleges/"
+    ],
+    "gold_titles": [
+      "Meta turned a blind eye to kids on its platforms for years, unredacted lawsuit alleges",
+      "Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices"
+    ],
+    "gold_contexts": [
+      "Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora.",
+      "In one respect at least, however, the documentation obtained by the attorneys general of 42 states is quite specific, “and it is damning,” as AG Rob Bonta of California put it."
+    ]
+  },
+  {
+    "id": 94,
+    "query": "Between the report by The Verge on Google's impact on the internet's appearance published on November 1, 2023, and the TechCrunch article discussing the class action antitrust suit against Google published on December 15, 2023, was there a change in the portrayal of Google's influence on the internet and its stakeholders?",
+    "question_type": "temporal_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.",
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/features/23931789/seo-search-engine-optimization-experts-google-results",
+      "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Early impressions of Google’s Gemini aren’t great",
+      "The people who ruined the internet",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line"
+    ],
+    "gold_contexts": [
+      "In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.",
+      "The company did accomplish that goal, but in doing so, it inadvertently and profoundly changed how the internet looked.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 95,
+    "query": "What institution, frequently mentioned in articles from The Sydney Morning Herald, is the focal point of investors' hopes regarding a halt to rising interest rates and has the power to significantly impact global financial markets based on economic data?",
+    "question_type": "inference_query",
+    "ground_truth": "Federal Reserve",
+    "gold_facts": [
+      "With inflation down from its peak two summers ago, Wall Street is hopeful that the Federal Reserve may finally be done with its market-shaking hikes to interest rates and could soon turn to cutting them.",
+      "Stocks surged through the week on rising hopes that the Federal Reserve is finally done with its market-crunching hikes to interest rates, in order to get inflation under control.",
+      "For investors around the world, the “Fed matters more than other central banks,” and weak US data is “the only game-changer for markets”, foreign-exchange strategists at Bank of America wrote in a BofA Global Research report.",
+      "Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy."
+    ],
+    "gold_urls": [
+      "https://www.smh.com.au/business/markets/asx-set-to-open-lower-as-wall-street-closes-september-with-more-losses-20231002-p5e8zn.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+      "https://www.smh.com.au/business/markets/asx-set-for-bright-start-a-drops-20231206-p5epbi.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+      "https://www.smh.com.au/business/markets/asx-to-rise-after-interest-rate-hopes-boost-us-shares-20231106-p5ehsi.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+    ],
+    "gold_titles": [
+      "ASX to rise after interest rate hopes boost US shares",
+      "ASX set for bright start despite Wall Street slip; $A drops",
+      "ASX set to open lower as Wall Street closes September with more losses"
+    ],
+    "gold_contexts": [
+      "With inflation down from its peak two summers ago, Wall Street is hopeful that the Federal Reserve may finally be done with its market-shaking hikes to interest rates and could soon turn to cutting them.",
+      "Stocks surged through the week on rising hopes that the Federal Reserve is finally done with its market-crunching hikes to interest rates, in order to get inflation under control.",
+      "For investors around the world, the “Fed matters more than other central banks,” and weak US data is “the only game-changer for markets”, foreign-exchange strategists at Bank of America wrote in a BofA Global Research report.",
+      "Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy."
+    ]
+  },
+  {
+    "id": 96,
+    "query": "Did the article from Music Business Worldwide about \"Iñigo Quintero's Si No Estás\" reaching the top of Spotify's Global Top 50 and the article from Music Business Worldwide discussing Capitol Music Group's status as the top-performing label both indicate a leading position in their respective music industry categories?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "Spanish artist Iñigo Quintero’s Si No Estás rose to the top of Spotify‘s Global Top 50 in late October – and has stubbornly refused to leave the upper reaches of digital charts ever since.",
+      "Overall, Capitol was the top-performing label across the global and US lists, which tells yet another facet of our success story."
+    ],
+    "gold_urls": [
+      "https://www.musicbusinessworldwide.com/latin-artists-have-been-paving-the-way-for-deals-that-offer-more-control-transparency-and-better-economics/",
+      "https://www.musicbusinessworldwide.com/michelle-jubelirer-on-ice-spice-the-beatles-and-reinventing-capitol/"
+    ],
+    "gold_titles": [
+      "‘Latin artists have been paving the way for deals that offer more control, transparency, and better economics.’",
+      "Michelle Jubelirer on Ice Spice, The Beatles, and reinventing Capitol Music Group: ‘I don’t think any label group has been able to turn things around as quickly as my team and I have done in less than two years.’"
+    ],
+    "gold_contexts": [
+      "Spanish artist Iñigo Quintero’s Si No Estás rose to the top of Spotify‘s Global Top 50 in late October – and has stubbornly refused to leave the upper reaches of digital charts ever since.",
+      "Overall, Capitol was the top-performing label across the global and US lists, which tells yet another facet of our success story."
+    ]
+  },
+  {
+    "id": 97,
+    "query": "Do the articles from Fortune and Science News For Students both agree that scientists have successfully created quantum dots in a lab, and do they both suggest that the properties of these quantum dots can be altered without changing their molecular composition?",
+    "question_type": "comparison_query",
+    "ground_truth": "Yes",
+    "gold_facts": [
+      "But it wasn’t until several decades later that scientists could manufacture quantum dots in a lab.",
+      "They can contain the same molecules yet have different colors and other qualities depending on their size."
+    ],
+    "gold_urls": [
+      "https://www.snexplores.org/article/quantum-dots-technology-2023-nobel-prize-chemistry",
+      "https://fortune.com/2023/10/04/nobel-prize-winner-shocked-phone-call-sweden-columbia-professor-chemistry/"
+    ],
+    "gold_titles": [
+      "Nobel Prize winner shocked by early morning phone call from Sweden: 'It was ringing during the night, but I didn’t answer it because I’m trying to get some sleep, basically'",
+      "Creation of quantum dots wins 2023 chemistry Nobel"
+    ],
+    "gold_contexts": [
+      "But it wasn’t until several decades later that scientists could manufacture quantum dots in a lab.",
+      "They can contain the same molecules yet have different colors and other qualities depending on their size."
+    ]
+  },
+  {
+    "id": 98,
+    "query": "Which company, often covered by The Verge and TechCrunch, has been reported to make deals with major tech companies to maintain its default search engine status, influences local search rankings with specific criteria, and faces a class action antitrust suit for its impact on news publishers' content and revenue?",
+    "question_type": "inference_query",
+    "ground_truth": "Google",
+    "gold_facts": [
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "Google’s public documentation says it uses three categories to rank results that are local to a searcher: relevance, distance, and prominence.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ],
+    "gold_urls": [
+      "https://www.theverge.com/2023/9/26/23891037/apple-eddy-cue-testimony-us-google",
+      "https://www.theverge.com/2023/10/26/23931825/google-search-local-seo-thai-food-near-me-maps",
+      "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/"
+    ],
+    "gold_titles": [
+      "Apple defends Google Search deal in court: ‘There wasn’t a valid alternative’",
+      "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line",
+      "The restaurant nearest Google"
+    ],
+    "gold_contexts": [
+      "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform.",
+      "Google’s public documentation says it uses three categories to rank results that are local to a searcher: relevance, distance, and prominence.",
+      "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+    ]
+  },
+  {
+    "id": 99,
+    "query": "What institution, as reported by The Sydney Morning Herald, has the power to significantly influence global financial markets with its interest rate decisions, which are currently anticipated by investors to remain steady based on weak US economic data and the institution's commitment to data-dependent policymaking?",
+    "question_type": "inference_query",
+    "ground_truth": "The Federal Reserve",
+    "gold_facts": [
+      "For investors around the world, the “Fed matters more than other central banks,” and weak US data is “the only game-changer for markets”, foreign-exchange strategists at Bank of America wrote in a BofA Global Research report.",
+      "Stocks surged through the week on rising hopes that the Federal Reserve is finally done with its market-crunching hikes to interest rates, in order to get inflation under control.",
+      "Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy."
+    ],
+    "gold_urls": [
+      "https://www.smh.com.au/business/markets/asx-set-to-open-lower-as-wall-street-closes-september-with-more-losses-20231002-p5e8zn.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+      "https://www.smh.com.au/business/markets/asx-to-rise-after-interest-rate-hopes-boost-us-shares-20231106-p5ehsi.html?ref=rss&utm_medium=rss&utm_source=rss_business"
+    ],
+    "gold_titles": [
+      "ASX to rise after interest rate hopes boost US shares",
+      "ASX set to open lower as Wall Street closes September with more losses"
+    ],
+    "gold_contexts": [
+      "For investors around the world, the “Fed matters more than other central banks,” and weak US data is “the only game-changer for markets”, foreign-exchange strategists at Bank of America wrote in a BofA Global Research report.",
+      "Stocks surged through the week on rising hopes that the Federal Reserve is finally done with its market-crunching hikes to interest rates, in order to get inflation under control.",
+      "Postponements of such reports could complicate things for the Fed, which has insisted it will make upcoming decisions on interest rates based on what incoming data say about the economy."
+    ]
+  },
+  {
+    "id": 100,
+    "query": "Which NFL player, who has been reported by The New York Times to have amassed over 800 receiving yards in just six games, is discussed by CBSSports.com as needing to average almost 153 yards in his final three games to meet a personal goal, yet is also considered by Sporting News to be at a disadvantage due to the strong pass defenses of his team's upcoming opponents?",
+    "question_type": "inference_query",
+    "ground_truth": "Tyreek Hill",
+    "gold_facts": [
+      "• Six catches for 163 yards and a touchdown against Carolina left the Dolphins’ Tyreek Hill with 812 yards through the first six games.",
+      "152.67 -- After missing last week's game, Tyreek Hill now needs to average almost 153 yards per game in his final three to reach his stated goal of 2,000 receiving yards this season.",
+      "-- After missing last week's game, Tyreek Hill now needs to average almost 153 yards per game in his final three to reach his stated goal of 2,000 receiving yards this season.",
+      "Of Miami's five remaining opponents, four have pass defenses ranked in the league's top eight."
+    ],
+    "gold_urls": [
+      "https://theathletic.com/4964039/2023/10/16/nfl-news-week-6-super-bowl-favorites-broncos-dolphins/",
+      "https://www.cbssports.com/fantasy/football/news/fantasy-football-week-16-wide-receiver-preview-waiver-adds-dfs-plays-and-more/",
+      "https://www.sportingnews.com/us/betting/news/nfl-awards-odds-longshots-mvp-opoy-dpoy/ed7dc8b5ba19eb3e71c53349"
+    ],
+    "gold_titles": [
+      "NFL awards odds: Six longshots bettors should consider for MVP, OPOY, DPOY and more",
+      "N.F.L. Executives on the Biggest Questions Facing Super Bowl Contenders",
+      "Fantasy Football Week 16 Wide Receiver Preview: Waiver adds, DFS plays, and more"
+    ],
+    "gold_contexts": [
+      "• Six catches for 163 yards and a touchdown against Carolina left the Dolphins’ Tyreek Hill with 812 yards through the first six games.",
+      "152.67 -- After missing last week's game, Tyreek Hill now needs to average almost 153 yards per game in his final three to reach his stated goal of 2,000 receiving yards this season.",
+      "-- After missing last week's game, Tyreek Hill now needs to average almost 153 yards per game in his final three to reach his stated goal of 2,000 receiving yards this season.",
+      "Of Miami's five remaining opponents, four have pass defenses ranked in the league's top eight."
+    ]
+  }
+]

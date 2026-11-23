@@ -35,17 +35,19 @@ def _invalidate_downstream_caches() -> None:
         pass
 
 
-def get_collection(force_reload: bool = False):
+def get_collection(force_reload: bool = False, collection_name: Optional[str] = None):
     global _collection, _chroma_client
     import chromadb
 
     settings = get_settings()
+    target_name = collection_name or settings.chroma_collection
 
     if not force_reload and _collection is not None:
         try:
-            # Probe that the cached collection UUID is valid in the underlying persistent store
-            _ = _collection.count()
-            return _collection
+            # If target collection matches current cached collection
+            if _collection.name == target_name:
+                _ = _collection.count()
+                return _collection
         except Exception as exc:
             logger.warning("Cached Chroma collection invalidated (%s). Refreshing handle...", exc)
             _collection = None
@@ -54,21 +56,25 @@ def get_collection(force_reload: bool = False):
     try:
         if _chroma_client is None:
             _chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
-        _collection = _chroma_client.get_or_create_collection(
-            name=settings.chroma_collection,
+        col = _chroma_client.get_or_create_collection(
+            name=target_name,
             metadata={"hnsw:space": "cosine"},
             embedding_function=None,
         )
+        if target_name == settings.chroma_collection:
+            _collection = col
+        return col
     except Exception as exc:
         logger.warning("Error fetching collection (%s). Forcing clean client reconnect...", exc)
         _chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
-        _collection = _chroma_client.get_or_create_collection(
-            name=settings.chroma_collection,
+        col = _chroma_client.get_or_create_collection(
+            name=target_name,
             metadata={"hnsw:space": "cosine"},
             embedding_function=None,
         )
-
-    return _collection
+        if target_name == settings.chroma_collection:
+            _collection = col
+        return col
 
 
 def _raise_dimension_mismatch(cause: Exception) -> None:
@@ -146,10 +152,14 @@ def doc_filter(doc_ids: Optional[list[str]]) -> Optional[dict[str, Any]]:
     return {"doc_id": {"$in": ids}}
 
 
-def upsert_chunks(chunks: list[dict[str, Any]], doc_id: Optional[str] = None) -> int:
+def upsert_chunks(
+    chunks: list[dict[str, Any]],
+    doc_id: Optional[str] = None,
+    collection_name: Optional[str] = None,
+) -> int:
     if not chunks:
         return 0
-    col = get_collection()
+    col = get_collection(collection_name=collection_name)
     texts = [c["text"] for c in chunks]
     embeddings = embed_texts(texts).tolist()
 
@@ -195,7 +205,7 @@ def upsert_chunks(chunks: list[dict[str, Any]], doc_id: Optional[str] = None) ->
             col.upsert(ids=ids, embeddings=embeddings, documents=texts, metadatas=metadatas)
         elif "does not exist" in err_str or "invalid" in err_str:
             logger.warning("Collection was deleted or invalidated (%s). Reloading fresh handle...", exc)
-            col = get_collection(force_reload=True)
+            col = get_collection(force_reload=True, collection_name=collection_name)
             col.upsert(ids=ids, embeddings=embeddings, documents=texts, metadatas=metadatas)
         else:
             raise exc
@@ -241,17 +251,22 @@ def stamp_doc_id(source: str, doc_id: str) -> int:
     return len(ids)
 
 
-def query_chunks(query: str, top_k: int = 12, doc_ids: Optional[list[str]] = None) -> list[dict[str, Any]]:
+def query_chunks(
+    query: str,
+    top_k: int = 12,
+    doc_ids: Optional[list[str]] = None,
+    collection_name: Optional[str] = None,
+) -> list[dict[str, Any]]:
     where = doc_filter(doc_ids)
     if doc_ids is not None and not where["doc_id"]["$in"]:
         return []  # scoped to an empty set of documents: nothing can match
 
-    col = get_collection()
+    col = get_collection(collection_name=collection_name)
     try:
         total = col.count()
     except Exception as exc:
         logger.warning("Stale collection in query_chunks (%s). Forcing reload...", exc)
-        col = get_collection(force_reload=True)
+        col = get_collection(force_reload=True, collection_name=collection_name)
         total = col.count()
 
     if total == 0:
@@ -276,7 +291,7 @@ def query_chunks(query: str, top_k: int = 12, doc_ids: Optional[list[str]] = Non
         err_str = str(exc).lower()
         if "does not exist" in err_str or "invalid" in err_str:
             logger.warning("Collection does not exist during query (%s). Reloading...", exc)
-            result = _run(get_collection(force_reload=True))
+            result = _run(get_collection(force_reload=True, collection_name=collection_name))
         elif "dimension" in err_str:
             _raise_dimension_mismatch(exc)
             logger.warning("Chroma dimension mismatch during query (%s). Resetting collection to align with active model...", exc)
