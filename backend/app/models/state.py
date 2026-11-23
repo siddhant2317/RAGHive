@@ -19,6 +19,9 @@ class PlanSteps(BaseModel):
 
 
 class GraphState(TypedDict, total=False):
+    # Documents this run may retrieve from (None = unrestricted). Set by the server.
+    doc_ids: Optional[list[str]]
+    scope_mode: str
     original_question: str
     verification_strictness: str
     plan: Optional[PlanSteps | dict[str, Any]]
@@ -47,8 +50,15 @@ class GraphState(TypedDict, total=False):
     history: list[dict[str, Any]]
 
 
-def empty_state(original_question: str, strictness: str = "standard") -> GraphState:
+def empty_state(
+    original_question: str,
+    strictness: str = "standard",
+    doc_ids: Optional[list[str]] = None,
+    scope_mode: str = "all",
+) -> GraphState:
     return {
+        "doc_ids": doc_ids,
+        "scope_mode": scope_mode,
         "original_question": original_question,
         "verification_strictness": strictness,
         "plan": None,

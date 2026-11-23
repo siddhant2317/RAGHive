@@ -7,7 +7,8 @@ import cachetools
 import numpy as np
 
 from app.services.hybrid_retriever import hybrid_query_chunks
-from app.services.llm import chat_complete, llm_available
+from app.errors import raise_if_strict_llm
+from app.services.llm import chat_complete, llm_ready
 
 logger = logging.getLogger(__name__)
 
@@ -31,7 +32,7 @@ def generate_hypothetical_document(query: str) -> Optional[str]:
     if clean_q in _hyde_cache:
         return _hyde_cache[clean_q]
 
-    if not llm_available():
+    if not llm_ready():
         return None
 
     try:
@@ -46,6 +47,7 @@ def generate_hypothetical_document(query: str) -> Optional[str]:
             logger.info("[hyde] Generated hypothetical passage for query: %s", clean_q[:50])
             return passage.strip()
     except Exception as exc:
+        raise_if_strict_llm(exc, "generating the HyDE passage")
         logger.warning("[hyde] HyDE generation failed: %s; falling back to direct query", exc)
 
     return None
@@ -55,6 +57,7 @@ def hyde_hybrid_retrieve(
     query: str,
     top_k: int = 12,
     enable_hyde: bool = True,
+    doc_ids: Optional[list[str]] = None,
 ) -> list[dict[str, Any]]:
     """
     Retrieve candidate chunks using HyDE-augmented Hybrid Retrieval:
@@ -63,7 +66,7 @@ def hyde_hybrid_retrieve(
       3. Retrieve candidates for hypothetical passage
       4. Fuse and deduplicate candidate pools, boosting chunks found by both
     """
-    primary_candidates = hybrid_query_chunks(query, top_k=top_k)
+    primary_candidates = hybrid_query_chunks(query, top_k=top_k, doc_ids=doc_ids)
 
     if not enable_hyde:
         return primary_candidates
@@ -73,7 +76,7 @@ def hyde_hybrid_retrieve(
         return primary_candidates
 
     # Retrieve using hypothetical document
-    hyde_candidates = hybrid_query_chunks(hypothetical_doc, top_k=top_k)
+    hyde_candidates = hybrid_query_chunks(hypothetical_doc, top_k=top_k, doc_ids=doc_ids)
 
     # Merge candidate pools
     seen: dict[str, dict[str, Any]] = {}

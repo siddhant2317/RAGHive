@@ -4,9 +4,7 @@ import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { ShieldCheck, Pencil, Check, X, FileText } from "lucide-react";
 import { useChats } from "@/lib/hooks/use-chats";
-import { useAuth } from "@/lib/hooks/use-auth";
-import { useQuery } from "@tanstack/react-query";
-import { ApiClient } from "@/lib/api/client";
+import { useChatDocuments } from "@/lib/hooks/use-chat-documents";
 
 interface AppTopbarProps {
   chatId?: string;
@@ -16,18 +14,12 @@ interface AppTopbarProps {
 export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTopbarProps) {
   const pathname = usePathname();
   const { chats, updateChat } = useChats();
-  const { idToken } = useAuth();
-
-  const { data: docsData } = useQuery({
-    queryKey: ["documents", idToken],
-    queryFn: () => ApiClient.getDocuments(idToken || undefined),
-    staleTime: 60_000,
-  });
-  const primaryDoc = docsData?.items?.[0]?.filename || (docsData?.totalChunks ? "DBMS_Full_Notes.pdf" : null);
-
   const routeMatch = pathname?.match(/^\/app\/chat\/([^/]+)$/);
   const routeChatId = routeMatch && routeMatch[1] !== "new" ? routeMatch[1] : undefined;
   const chatId = chatIdProp ?? routeChatId;
+  // The badge shows what THIS chat searches, not whatever file happens to be first in the library.
+  const { files: chatFiles } = useChatDocuments(chatId);
+  const searchedFiles = chatFiles.filter((f) => f.enabled);
   const activeChat = chatId ? chats.find((c) => c.id === chatId) : undefined;
   const currentTitle = titleProp ?? activeChat?.title ?? "New chat";
 
@@ -95,12 +87,17 @@ export function AppTopbar({ chatId: chatIdProp, currentTitle: titleProp }: AppTo
       </div>
 
       <div className="flex items-center gap-2.5">
-        {primaryDoc && (
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-surface)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-ink shadow-2xs">
+        {searchedFiles.length > 0 && (
+          <span
+            title={searchedFiles.map((f) => f.filename).join(", ")}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-surface)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-ink shadow-2xs"
+          >
             <span className="flex h-3.5 w-3.5 items-center justify-center rounded bg-rose-500/15 text-[7px] font-bold text-rose-500">
               PDF
             </span>
-            <span className="max-w-[170px] truncate">{primaryDoc}</span>
+            <span className="max-w-[170px] truncate">
+              {searchedFiles.length === 1 ? searchedFiles[0].filename : `${searchedFiles.length} files`}
+            </span>
           </span>
         )}
 

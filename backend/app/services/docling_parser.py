@@ -236,7 +236,7 @@ def parse_pdf_docling(pdf_bytes: bytes, filename: str) -> dict[str, Any]:
                 pass
 
 
-def ingest_pdf_with_docling(data: bytes, filename: str) -> tuple[int, int, int]:
+def ingest_pdf_with_docling(data: bytes, filename: str, doc_id: Optional[str] = None) -> tuple[int, int, int]:
     """Ingest a PDF using IBM Docling + VLM, feeding into Small-to-Big chunking.
 
     Returns:
@@ -261,5 +261,5 @@ def ingest_pdf_with_docling(data: bytes, filename: str) -> tuple[int, int, int]:
         # Fallback if page text was empty but full_markdown has text
         chunks = chunk_text(parsed["full_markdown"], source=filename, page=1)
 
-    upserted = upsert_chunks(chunks)
+    upserted = upsert_chunks(chunks, doc_id=doc_id)
     return upserted, tables_count, charts_count

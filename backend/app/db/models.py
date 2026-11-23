@@ -66,3 +66,14 @@ class DocumentRow(Base):
     filename: Mapped[str] = mapped_column(String(512))
     chunk_count: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class ChatDocumentRow(Base):
+    """A file attached to a chat. `enabled` decides whether queries in that chat search it."""
+
+    __tablename__ = "chat_documents"
+
+    chat_id: Mapped[str] = mapped_column(ForeignKey("chats.id"), primary_key=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id"), primary_key=True, index=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

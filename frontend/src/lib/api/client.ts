@@ -1,12 +1,36 @@
 import { USE_MOCK_API } from "./mock/mock-mode";
 import { MOCK_CHATS, MOCK_MESSAGES_MAP } from "./mock/mock-chats";
 import { MOCK_TRACE_INCEPTION, MOCK_TRACE_RETRY, MOCK_TRACE_MEDIUM } from "./mock/mock-trace";
-import { ChatSummary, Message, ReasoningTrace, UserPreferences, UserProfile, StreamEvent, UploadDocumentResponse } from "./types";
+import {
+  ChatDocument,
+  ChatSummary,
+  Message,
+  ReasoningTrace,
+  SearchScope,
+  UserPreferences,
+  UserProfile,
+  StreamEvent,
+  UploadDocumentResponse,
+} from "./types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 
 // Helper delay for mock API artificial latency
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** In-memory files per chat for the mock API (UI demo mode only). */
+const MOCK_CHAT_DOCS: Record<string, ChatDocument[]> = {};
+
+/** The backend explains rejections ("File is larger than 25 MB", "Only .pdf, ..."); show that. */
+async function errorDetail(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = await res.json();
+    if (typeof body?.detail === "string") return body.detail;
+  } catch {
+    /* response was not JSON */
+  }
+  return fallback;
+}
 
 export class ApiClient {
   private static async getHeaders(token?: string): Promise<HeadersInit> {
@@ -328,18 +352,99 @@ export class ApiClient {
     return res.json();
   }
 
-  static async uploadDocument(file: File, token?: string): Promise<UploadDocumentResponse> {
+  /** Index a file. With `chatId` it is also attached to that chat (and searched by its questions). */
+  static async uploadDocument(file: File, token?: string, chatId?: string): Promise<UploadDocumentResponse> {
     if (USE_MOCK_API) {
       await delay(400);
-      return { filename: file.name, chunkCount: 8, collectionSize: 402, parserUsed: "docling (TableFormer + VLM)", tablesCount: 2, chartsCount: 1 };
+      const id = `doc_mock_${Date.now()}`;
+      if (chatId) {
+        const list = MOCK_CHAT_DOCS[chatId] ?? (MOCK_CHAT_DOCS[chatId] = []);
+        list.push({ id, filename: file.name, chunkCount: 8, createdAt: new Date().toISOString(), enabled: true });
+      }
+      return {
+        id,
+        attached: Boolean(chatId),
+        filename: file.name,
+        chunkCount: 8,
+        collectionSize: 402,
+        parserUsed: "docling (TableFormer + VLM)",
+        tablesCount: 2,
+        chartsCount: 1,
+      };
     }
     const headers: Record<string, string> = {};
     if (token) headers["Authorization"] = `Bearer ${token}`;
     const form = new FormData();
     form.append("file", file);
+    if (chatId) form.append("chat_id", chatId);
     const res = await fetch(`${BASE_URL}/api/v1/documents`, { method: "POST", headers, body: form });
-    if (!res.ok) throw new Error("Failed to ingest document");
+    if (!res.ok) throw new Error(await errorDetail(res, "Failed to ingest document"));
     return res.json();
+  }
+
+  /** Files attached to a chat, plus what the next question will search. */
+  static async getChatDocuments(
+    chatId: string,
+    token?: string
+  ): Promise<{ items: ChatDocument[]; scope: SearchScope }> {
+    if (USE_MOCK_API) {
+      const items = MOCK_CHAT_DOCS[chatId] ?? [];
+      return { items, scope: items.some((d) => d.enabled) ? "selected" : "library" };
+    }
+    const res = await fetch(`${BASE_URL}/api/v1/chats/${chatId}/documents`, {
+      headers: await this.getHeaders(token),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, "Failed to load this chat's files"));
+    return res.json();
+  }
+
+  /** Attach a file from your library to this chat. */
+  static async attachChatDocument(chatId: string, documentId: string, token?: string): Promise<void> {
+    if (USE_MOCK_API) {
+      const list = MOCK_CHAT_DOCS[chatId] ?? (MOCK_CHAT_DOCS[chatId] = []);
+      if (!list.some((d) => d.id === documentId)) {
+        list.push({ id: documentId, filename: "DBMS_Full_Notes.pdf", chunkCount: 394, createdAt: new Date().toISOString(), enabled: true });
+      }
+      return;
+    }
+    const res = await fetch(`${BASE_URL}/api/v1/chats/${chatId}/documents/${documentId}`, {
+      method: "POST",
+      headers: await this.getHeaders(token),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, "Could not add the file to this chat"));
+  }
+
+  /** Include or exclude an attached file from searches without removing it. */
+  static async setChatDocumentEnabled(
+    chatId: string,
+    documentId: string,
+    enabled: boolean,
+    token?: string
+  ): Promise<void> {
+    if (USE_MOCK_API) {
+      const doc = (MOCK_CHAT_DOCS[chatId] ?? []).find((d) => d.id === documentId);
+      if (doc) doc.enabled = enabled;
+      return;
+    }
+    const res = await fetch(`${BASE_URL}/api/v1/chats/${chatId}/documents/${documentId}`, {
+      method: "PATCH",
+      headers: await this.getHeaders(token),
+      body: JSON.stringify({ enabled }),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, "Could not update the file"));
+  }
+
+  /** Remove a file from this chat. It stays in your library. */
+  static async detachChatDocument(chatId: string, documentId: string, token?: string): Promise<void> {
+    if (USE_MOCK_API) {
+      MOCK_CHAT_DOCS[chatId] = (MOCK_CHAT_DOCS[chatId] ?? []).filter((d) => d.id !== documentId);
+      return;
+    }
+    const res = await fetch(`${BASE_URL}/api/v1/chats/${chatId}/documents/${documentId}`, {
+      method: "DELETE",
+      headers: await this.getHeaders(token),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, "Could not remove the file"));
   }
 
   private static async consumeSse(

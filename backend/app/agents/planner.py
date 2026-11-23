@@ -8,7 +8,8 @@ from typing import Any
 from app.models.state import GraphState, PlanSteps, SubQuestion
 from app.services.attention import get_xai_tokenizer, run_attention_pass
 from app.services.entities import extract_reference_entities
-from app.services.llm import get_chat_llm, llm_available
+from app.errors import raise_if_strict_llm
+from app.services.llm import get_chat_llm, llm_ready
 from app.services.thresholds import get_thresholds
 from app.services.verification import (
     attention_xai_check,
@@ -101,10 +102,11 @@ def re_split_questions(query: str) -> list[str]:
 
 
 def _safe_generate(query: str) -> PlanSteps:
-    if llm_available():
+    if llm_ready():
         try:
             return generate_plan(query, get_chat_llm())
         except Exception as exc:
+            raise_if_strict_llm(exc, "planning the query")
             logger.warning("LLM plan generation error: %s; falling back to heuristic", exc)
     from app.config import get_settings
 

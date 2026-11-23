@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Optional
 
 import numpy as np
 
@@ -97,6 +97,7 @@ def _retrieve_for_query(
     strictness: str,
     widen: bool = False,
     original_query: str = "",
+    doc_ids: Optional[list[str]] = None,
 ) -> tuple[list[dict[str, Any]], dict[str, float], bool]:
     thr = get_thresholds(strictness)
     top_k = thr.top_k * 2 if widen else thr.top_k
@@ -105,11 +106,11 @@ def _retrieve_for_query(
     rerank_n = min(top_k, thr.rerank_n + (4 if widen else 0))
 
     # Phase 1 Upgrade: Hybrid (BM25 + BGE-M3 RRF) + HyDE (Hypothetical Document Embeddings)
-    candidates = hyde_hybrid_retrieve(sub_query, top_k=top_k)
+    candidates = hyde_hybrid_retrieve(sub_query, top_k=top_k, doc_ids=doc_ids)
 
     # Hybrid expansion: augment with original query chunks if sub-query pool is sparse
     if original_query and (len(candidates) < 4 or widen):
-        extra = hyde_hybrid_retrieve(original_query, top_k=top_k)
+        extra = hyde_hybrid_retrieve(original_query, top_k=top_k, doc_ids=doc_ids)
         seen_ids = {c["id"] for c in candidates}
         for c in extra:
             if c["id"] not in seen_ids:
@@ -171,13 +172,18 @@ def extractor_step_node(state: GraphState) -> GraphState:
     idx = int(state.get("current_step_index") or 0)
     strictness = state.get("verification_strictness") or "standard"
     orig_q = state.get("original_question") or ""
+    doc_ids = state.get("doc_ids")  # None = unrestricted; a list = only these documents
     sub_query = plan.sub_questions[idx].question
 
-    docs, metrics, valid = _retrieve_for_query(sub_query, strictness, widen=False, original_query=orig_q)
+    docs, metrics, valid = _retrieve_for_query(
+        sub_query, strictness, widen=False, original_query=orig_q, doc_ids=doc_ids
+    )
     retried_extract = False
     if not valid and docs:
         retried_extract = True
-        docs, metrics, valid = _retrieve_for_query(sub_query, strictness, widen=True, original_query=orig_q)
+        docs, metrics, valid = _retrieve_for_query(
+            sub_query, strictness, widen=True, original_query=orig_q, doc_ids=doc_ids
+        )
 
     if not docs:
         metrics = {"hit_rate": 0.0, "mrr": 0.0, "context_precision": 0.0}

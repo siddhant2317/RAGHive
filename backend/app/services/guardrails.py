@@ -6,7 +6,8 @@ import re
 from typing import Any, Optional
 
 from app.config import get_settings
-from app.services.llm import chat_complete, is_vllm_running, llm_available
+from app.errors import raise_if_strict_llm
+from app.services.llm import chat_complete, is_vllm_running, llm_ready
 
 logger = logging.getLogger(__name__)
 
@@ -118,7 +119,7 @@ def evaluate_input_guardrail(query: str) -> dict[str, Any]:
     Falls back to heuristic regex checks if LLM is offline.
     """
     settings = get_settings()
-    active_engine = "vllm" if is_vllm_running() else "groq" if llm_available() else "heuristic"
+    active_engine = "vllm" if is_vllm_running() else "groq" if llm_ready() else "heuristic"
 
     # Fast heuristic pre-scan
     heuristic_injection, injection_reason = _heuristic_check_injection(query)
@@ -136,7 +137,7 @@ def evaluate_input_guardrail(query: str) -> dict[str, Any]:
         }
 
     # Model-based deep semantic check if LLM endpoint is reachable
-    if llm_available():
+    if llm_ready():
         try:
             raw_res = chat_complete(
                 INPUT_GUARDRAIL_SYSTEM_PROMPT,
@@ -167,6 +168,7 @@ def evaluate_input_guardrail(query: str) -> dict[str, Any]:
                     "engine": f"model_based ({active_engine})",
                 }
         except Exception as exc:
+            raise_if_strict_llm(exc, "running the input guardrail")
             logger.warning("[guardrails] Model-based input evaluation failed (%s). Falling back to heuristic.", exc)
 
     # Offline / Heuristic fallback
@@ -201,7 +203,7 @@ Return ONLY a valid JSON object matching this schema:
 
 def evaluate_output_guardrail(answer: str, user_query: str = "") -> dict[str, Any]:
     """Evaluate generated answer for prompt leakage and PII exfiltration."""
-    active_engine = "vllm" if is_vllm_running() else "groq" if llm_available() else "heuristic"
+    active_engine = "vllm" if is_vllm_running() else "groq" if llm_ready() else "heuristic"
 
     # Fast heuristic check for prompt leakage and PII
     leakage_detected, leak_score = _check_system_prompt_leakage(answer)
@@ -218,7 +220,7 @@ def evaluate_output_guardrail(answer: str, user_query: str = "") -> dict[str, An
         }
 
     # Model-based check if LLM available
-    if llm_available() and len(answer) > 50:
+    if llm_ready() and len(answer) > 50:
         try:
             # Send sample of response to guardrail model
             sample_answer = answer[:2000]
@@ -250,6 +252,7 @@ def evaluate_output_guardrail(answer: str, user_query: str = "") -> dict[str, An
                     "engine": f"model_based ({active_engine})",
                 }
         except Exception as exc:
+            raise_if_strict_llm(exc, "running the output guardrail")
             logger.warning("[guardrails] Model-based output evaluation failed (%s). Using heuristic.", exc)
 
     return {

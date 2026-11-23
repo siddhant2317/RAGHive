@@ -10,7 +10,8 @@ from app.agents.extractor import _format_context
 from app.models.state import GraphState, PlanSteps
 from app.services.attention import run_attention_pass
 from app.services.embeddings import cosine01, embed_texts
-from app.services.llm import chat_complete, chat_stream, llm_available
+from app.errors import raise_if_strict_llm
+from app.services.llm import chat_complete, chat_stream, llm_ready
 from app.services.thresholds import get_thresholds
 
 logger = logging.getLogger(__name__)
@@ -83,21 +84,23 @@ def _heuristic_answer(state: GraphState) -> str:
 
 def generate_answer(state: GraphState, query_override: Optional[str] = None) -> str:
     prompt = _build_user_prompt(state, query_override)
-    if llm_available():
+    if llm_ready():
         try:
             return chat_complete(QA_SYSTEM, prompt, temperature=0.1)
         except Exception as e:
+            raise_if_strict_llm(e, "generating the answer")
             logger.error("LLM generate_answer failed: %s", e, exc_info=True)
     return _heuristic_answer(state)
 
 
 def stream_answer(state: GraphState) -> Iterator[str]:
     prompt = _build_user_prompt(state)
-    if llm_available():
+    if llm_ready():
         try:
             yield from chat_stream(QA_SYSTEM, prompt, temperature=0.1)
             return
         except Exception as e:
+            raise_if_strict_llm(e, "streaming the answer")
             logger.error("LLM stream_answer failed: %s", e, exc_info=True)
     text = _heuristic_answer(state)
     for tok in text.split(" "):
@@ -203,13 +206,13 @@ def _erasure_changed(state: GraphState, original_answer: str, threshold: float, 
     masked_query = _mask_keywords(state["original_question"], keywords)
     if masked_query == state["original_question"]:
         return False
-    if thorough and llm_available():
+    if thorough and llm_ready():
         try:
             masked_answer = generate_answer(state, query_override=masked_query)
             a, b = embed_texts([original_answer, masked_answer])
             return cosine01(a, b) < threshold
-        except Exception:
-            pass
+        except Exception as exc:
+            raise_if_strict_llm(exc, "running the answer-sensitivity check")
     # Embedding-similarity proxy: original answer vs masked-query embedding.
     orig_q, mask_q, ans = embed_texts([state["original_question"], masked_query, original_answer])
     sim_orig = cosine01(ans, orig_q)

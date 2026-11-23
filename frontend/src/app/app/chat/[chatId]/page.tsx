@@ -140,7 +140,10 @@ export default function ChatPage({ params }: { params: Promise<{ chatId: string 
         break;
       }
       case "error":
-        toast.error(event.message || "The pipeline returned an error.");
+        toast.error(event.message || "The pipeline returned an error.", {
+          description: event.hint,
+          duration: event.hint ? 12000 : undefined,
+        });
         currentStore.resetStream();
         break;
       default:
@@ -231,7 +234,7 @@ export default function ChatPage({ params }: { params: Promise<{ chatId: string 
             onEdit={(questions) => resume({ editedSubQuestions: questions })}
           />
         )}
-        <Composer onSend={handleSend} disabled={isLoading || hitlPending} />
+        <Composer onSend={handleSend} disabled={isLoading || hitlPending} chatId={chatId} />
       </div>
 
       <TracePanel trace={activeTrace} isLoading={isLoading} />

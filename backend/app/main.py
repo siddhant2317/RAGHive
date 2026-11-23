@@ -70,15 +70,35 @@ async def lifespan(_app: FastAPI):
     Path(settings.upload_dir).mkdir(parents=True, exist_ok=True)
     Path(settings.chroma_path).mkdir(parents=True, exist_ok=True)
     init_db()
+    if settings.strict_active:
+        # Refuse to start with a degraded pipeline: load the real models and call the real LLM now.
+        from app.preflight import format_report, has_failure, run_preflight
+
+        checks = await asyncio.to_thread(run_preflight)
+        report = format_report(checks)
+        if has_failure(checks):
+            logger.critical("Strict-mode preflight failed:\n%s", report)
+            raise RuntimeError("Strict-mode preflight failed. Refusing to start.\n" + report)
+        logger.info("Strict-mode preflight passed:\n%s", report)
+
     if settings.seed_on_startup:
         from app.services.seed_corpus import seed_if_empty
 
         seed_if_empty()
 
+    # One-time, idempotent: tag chunks uploaded before per-document scoping existed.
+    try:
+        from app.services.library import backfill_legacy_chunks
+
+        await asyncio.to_thread(backfill_legacy_chunks)
+    except Exception as exc:  # never block startup on a library tidy-up
+        logger.warning("[library] legacy back-fill skipped: %s", exc)
+
     # Kick off model warmup as a fire-and-forget background task.
     # Using create_task() (not await) so the server starts accepting requests
     # immediately while models load in the background.
-    asyncio.create_task(_warmup_models())
+    if not settings.strict_active:  # strict preflight above has already loaded the models
+        asyncio.create_task(_warmup_models())
 
     yield
 

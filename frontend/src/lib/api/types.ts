@@ -106,6 +106,10 @@ export interface StreamEvent {
   message?: string;
   pending?: boolean;
   reason?: string;
+  /** Set on "error" events from the strict pipeline, e.g. LLM_AUTH_FAILED. */
+  code?: string;
+  hint?: string;
+  retryable?: boolean;
 }
 
 export interface ChatSummary {
@@ -142,7 +146,26 @@ export interface UserPreferences {
   showHeatmapsByDefault?: boolean;
 }
 
+/** A file attached to a chat. Only `enabled` files are searched when you ask a question. */
+export interface ChatDocument {
+  id: string;
+  filename: string;
+  chunkCount: number;
+  createdAt: string;
+  enabled: boolean;
+}
+
+/**
+ * What the next question will search:
+ * "selected" = the enabled files of this chat, "library" = all of your uploads
+ * (nothing selected), "all" = no uploads yet (demo corpus).
+ */
+export type SearchScope = "selected" | "library" | "all";
+
 export interface UploadDocumentResponse {
+  id?: string;
+  attached?: boolean;
+  replacedPrevious?: boolean;
   filename: string;
   chunkCount: number;
   collectionSize: number;

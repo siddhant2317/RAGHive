@@ -22,10 +22,21 @@ router = APIRouter()
 @router.get("/health")
 def health():
     settings = get_settings()
+    try:
+        llm_ok = llm_available()
+    except Exception:
+        llm_ok = False
     return {
         "status": "ok",
         "mode": settings.raghive_mode,
-        "llm": llm_available(),
+        "profile": settings.raghive_profile,
+        "strict": {
+            "embeddings": settings.require_embeddings,
+            "reranker": settings.require_reranker,
+            "llm": settings.require_llm,
+        },
+        "semanticCache": settings.semantic_cache_enabled,
+        "llm": llm_ok,
         "vlm": vlm_available(),
         "documentParser": get_active_parser_name(),
         "doclingInstalled": is_docling_available(),

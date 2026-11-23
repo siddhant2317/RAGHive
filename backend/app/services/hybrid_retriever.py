@@ -67,8 +67,15 @@ class BM25CorpusIndex:
             self._index = None
             return False
 
-    def query(self, query: str, top_k: int = 15) -> list[dict[str, Any]]:
-        """Retrieve top_k candidates using BM25 sparse matching."""
+    def query(self, query: str, top_k: int = 15, doc_ids: Optional[list[str]] = None) -> list[dict[str, Any]]:
+        """Retrieve top_k candidates using BM25 sparse matching.
+
+        `doc_ids` restricts the search to those documents (None = whole collection).
+        Chunks outside the scope are masked out before ranking, so they can never
+        take a top-k slot.
+        """
+        if doc_ids is not None and not doc_ids:
+            return []
         if not self._ensure_index() or self._index is None:
             return []
 
@@ -77,7 +84,11 @@ class BM25CorpusIndex:
             return []
 
         try:
-            scores = self._index.get_scores(tokens)
+            scores = np.asarray(self._index.get_scores(tokens), dtype=float)
+            if doc_ids is not None:
+                allowed = {str(d) for d in doc_ids}
+                mask = np.array([str(m.get("doc_id") or "") in allowed for m in self._metas], dtype=bool)
+                scores = np.where(mask, scores, 0.0)
             if len(scores) == 0 or np.max(scores) <= 0:
                 return []
 
@@ -106,6 +117,7 @@ class BM25CorpusIndex:
                         "parent_text": parent_text,
                         "is_child": is_child,
                         "child_index": child_index,
+                        "doc_id": meta.get("doc_id"),
                         "bm25_score": score,
                         "bm25_norm": float(np.clip(score / max_score, 0.0, 1.0)),
                         "bm25_rank": rank_0 + 1,
@@ -192,17 +204,21 @@ def rrf_fuse(
     return fused_results
 
 
-def hybrid_query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
+def hybrid_query_chunks(
+    query: str,
+    top_k: int = 12,
+    doc_ids: Optional[list[str]] = None,
+) -> list[dict[str, Any]]:
     """
-    Perform Hybrid Retrieval:
+    Perform Hybrid Retrieval, optionally restricted to a set of documents:
       1. Dense retrieval using BGE-M3 (1024-dim) via ChromaDB
       2. Sparse retrieval using BM25Okapi over the corpus
       3. Reciprocal Rank Fusion (RRF) to merge candidate pools
     """
     # Query more candidates from each arm for richer fusion pool
     retrieve_pool = max(top_k * 2, 16)
-    dense_candidates = query_chunks(query, top_k=retrieve_pool)
-    bm25_candidates = _bm25_corpus.query(query, top_k=retrieve_pool)
+    dense_candidates = query_chunks(query, top_k=retrieve_pool, doc_ids=doc_ids)
+    bm25_candidates = _bm25_corpus.query(query, top_k=retrieve_pool, doc_ids=doc_ids)
 
     if not bm25_candidates:
         # Fallback to pure dense if BM25 had no matches
@@ -213,4 +229,3 @@ def hybrid_query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
         return bm25_candidates[:top_k]
 
     return rrf_fuse(dense_candidates, bm25_candidates, top_k=top_k)
-

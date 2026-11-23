@@ -3,8 +3,10 @@ from __future__ import annotations
 import asyncio
 import copy
 import logging
-from typing import Any, AsyncIterator
+from typing import Any, AsyncIterator, Optional
 
+from app.config import get_settings
+from app.services.library import scope_key
 from app.agents.extractor import extractor_step_node, finalize_extractor_trace, _format_context
 from app.agents.planner import planner_node
 from app.agents.reasoning import qa_node, stream_answer
@@ -235,10 +237,11 @@ async def stream_from_qa(state: GraphState) -> AsyncIterator[Event]:
     try:
         q = state.get("original_question") or ""
         strictness = state.get("verification_strictness") or "standard"
-        if q:
+        if q and get_settings().semantic_cache_enabled:
             get_pipeline_cache().put(
                 query=q,
                 strictness=strictness,
+                scope=scope_key(state.get("doc_ids")),
                 payload={
                     "planner_result": planner_trace_json(state),
                     "extractor_result": extractor_trace_json(state),
@@ -258,10 +261,24 @@ async def stream_from_qa(state: GraphState) -> AsyncIterator[Event]:
 # Entry points
 # ---------------------------------------------------------------------------
 
-async def run_query_stream(question: str, strictness: str) -> AsyncIterator[Event]:
-    # Check Semantic Cache first
+async def run_query_stream(
+    question: str,
+    strictness: str,
+    doc_ids: Optional[list[str]] = None,
+    scope_mode: str = "all",
+) -> AsyncIterator[Event]:
+    """`doc_ids` restricts retrieval to those documents (None = unrestricted)."""
+    # Check Semantic Cache first. The cache is keyed by the document scope, so an answer
+    # produced from one set of files is never replayed for a different set.
     cache = get_pipeline_cache()
-    cached = cache.get(question, strictness)
+    settings = get_settings()
+    if settings.require_llm:
+        # Fail before any work if the LLM endpoint, key or model is wrong (typed error).
+        from app.services.llm import verify_llm
+
+        await asyncio.to_thread(verify_llm)
+    # The eval profile turns the cache off so a score never comes from a replayed answer.
+    cached = cache.get(question, strictness, scope=scope_key(doc_ids)) if settings.semantic_cache_enabled else None
     if cached:
         logger.info("[pipeline] Returning cached result for query: '%s' (type=%s, sim=%.3f)",
                     question[:40], cached.get("cache_hit_type"), cached.get("cache_similarity", 1.0))
@@ -319,7 +336,7 @@ async def run_query_stream(question: str, strictness: str) -> AsyncIterator[Even
             await asyncio.sleep(0.01)
         yield {"type": "agent_status", "agent": "qa", "status": "done"}
 
-        blocked_state = empty_state(question, strictness)
+        blocked_state = empty_state(question, strictness, doc_ids, scope_mode)
         blocked_state["answer"] = refusal_msg
         blocked_state["guardrails"] = {
             "input": input_guard,
@@ -335,7 +352,7 @@ async def run_query_stream(question: str, strictness: str) -> AsyncIterator[Even
 
     # Normal pipeline execution (using sanitized query if PII was masked)
     effective_question = input_guard.get("sanitized_query") or question
-    state = empty_state(effective_question, strictness)
+    state = empty_state(effective_question, strictness, doc_ids, scope_mode)
     state["guardrails"] = {"input": input_guard}
     async for event in stream_from_planner(state):
         yield event

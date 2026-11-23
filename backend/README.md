@@ -56,3 +56,34 @@ If the planner escalates to human review and nobody resumes, the chat **stays pe
 ## Ingest
 
 `POST /api/v1/documents` accepts PDF / TXT / MD. Text is chunked with page metadata and upserted into ChromaDB. A seed corpus (Nolan/Inception, grid security, NormEnsembleXAI) is loaded on first boot so the demo queries retrieve real chunks.
+
+## Strict mode and the eval profile
+
+By default the backend degrades quietly when a component is missing: hashing embeddings, a
+similarity-only reranker, and an offline answer/plan when the LLM call fails. That keeps a demo
+alive but makes any measured score meaningless. For evaluation, switch it off:
+
+```powershell
+cd backend
+copy .env.eval.example .env.eval
+$env:RAGHIVE_PROFILE = "eval"
+python -m app.preflight      # prints OK / WARN / FAIL per component
+# then start the API as usual; it refuses to boot if the preflight fails
+```
+
+| Setting | Effect |
+| --- | --- |
+| `STRICT_MODE=true` | All three checks below become hard errors. |
+| `STRICT_EMBEDDINGS` / `STRICT_RERANKER` / `STRICT_LLM` | Override `STRICT_MODE` for one component. |
+| `RAGHIVE_PROFILE=eval` | Loads `.env.eval`, uses `EVAL_DATA_DIR` (default `data/eval`) for Chroma, SQLite and uploads, disables the semantic cache and the seed corpus. |
+
+Failures carry a stable code, the cause and a fix, for example:
+
+```
+[LLM_AUTH_FAILED] The LLM provider (api.groq.com) rejected the API key (HTTP 401). | Fix: Set a valid LOCAL_API_KEY in backend/.env and restart the server (--reload does not watch .env).
+```
+
+Codes: `EMBEDDING_MODEL_UNAVAILABLE`, `EMBEDDING_DIMENSION_MISMATCH`, `RERANKER_UNAVAILABLE`,
+`LLM_UNREACHABLE`, `LLM_AUTH_FAILED`, `LLM_MODEL_NOT_FOUND`, `LLM_RATE_LIMITED`,
+`LLM_REQUEST_FAILED`, `EVAL_ISOLATION_VIOLATION`. Over SSE they arrive as
+`{"type":"error","code","message","hint","retryable"}`.

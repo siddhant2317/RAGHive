@@ -13,9 +13,11 @@ from app.services.embeddings import cosine, embed_query
 logger = logging.getLogger(__name__)
 
 
-def _query_key(query: str, strictness: str = "standard") -> str:
+def _query_key(query: str, strictness: str = "standard", scope: Optional[str] = None) -> str:
     norm = " ".join(query.lower().strip().split())
-    return hashlib.sha256(f"{norm}|{strictness}".encode("utf-8")).hexdigest()
+    # `scope` identifies which documents the answer was allowed to use. The same question
+    # asked against a different set of files must never reuse a cached answer.
+    return hashlib.sha256(f"{norm}|{strictness}|{scope or '*'}".encode("utf-8")).hexdigest()
 
 
 class SemanticPipelineCache:
@@ -23,6 +25,8 @@ class SemanticPipelineCache:
     Two-tier cache for RAGHive multi-agent pipeline results:
       Tier 1: Exact query hash matching via TTLCache (O(1), <0.1ms)
       Tier 2: Semantic vector similarity matching via BGE-M3 embeddings (<2ms)
+
+    Entries are keyed by (query, strictness, document scope).
     """
 
     def __init__(
@@ -47,13 +51,14 @@ class SemanticPipelineCache:
         query: str,
         strictness: str = "standard",
         min_similarity: Optional[float] = None,
+        scope: Optional[str] = None,
     ) -> Optional[dict[str, Any]]:
         """
         Look up a previous query result.
         Returns the cached payload or None if no match meets the threshold.
         """
         threshold = min_similarity if min_similarity is not None else self._similarity_threshold
-        key = _query_key(query, strictness)
+        key = _query_key(query, strictness, scope)
 
         # 1. Tier 1: Exact Hash Hit
         if key in self._exact_cache:
@@ -74,7 +79,7 @@ class SemanticPipelineCache:
             best_entry: Optional[dict[str, Any]] = None
 
             for item in self._semantic_entries:
-                if item["strictness"] != strictness:
+                if item["strictness"] != strictness or item.get("scope") != scope:
                     continue
                 sim = cosine(q_emb, item["embedding"])
                 if sim > best_sim:
@@ -104,15 +109,17 @@ class SemanticPipelineCache:
         query: str,
         payload: dict[str, Any],
         strictness: str = "standard",
+        scope: Optional[str] = None,
     ) -> None:
         """Store a completed pipeline result in both exact and semantic caches."""
         if not query.strip():
             return
 
-        key = _query_key(query, strictness)
+        key = _query_key(query, strictness, scope)
         cache_item = {
             "query": query,
             "strictness": strictness,
+            "scope": scope,
             "payload": payload,
             "timestamp": time.time(),
         }

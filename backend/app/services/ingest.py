@@ -420,12 +420,44 @@ def chunk_text(
     return chunks
 
 
-def ingest_plaintext(text: str, filename: str, page: Optional[int] = None) -> int:
+def ingest_plaintext(text: str, filename: str, page: Optional[int] = None, doc_id: Optional[str] = None) -> int:
     chunks = chunk_text(text, source=filename, page=page)
-    return upsert_chunks(chunks)
+    return upsert_chunks(chunks, doc_id=doc_id)
 
 
-def ingest_pdf_bytes(data: bytes, filename: str) -> int:
+def extract_page_links(page: Any) -> str:
+    """Hyperlinks in a PDF are annotations, not text, so plain text extraction drops them.
+
+    A resume's "LinkedIn" is usually just the word with a link behind it. Without this the
+    URL can never be retrieved. Returns a small "Links on this page" block (or "").
+    """
+    try:
+        links = page.get_links()
+    except Exception:
+        return ""
+    lines: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    for link in links:
+        uri = str(link.get("uri") or "").strip()
+        if not uri.lower().startswith(("http://", "https://", "mailto:")):
+            continue
+        label = ""
+        rect = link.get("from")
+        if rect is not None:
+            try:
+                label = " ".join(page.get_textbox(rect).split())
+            except Exception:
+                label = ""
+        label = label[:120]
+        key = (label.lower(), uri)
+        if key in seen:
+            continue
+        seen.add(key)
+        lines.append(f"- {label or 'link'}: {uri}")
+    return ("Links on this page:\n" + "\n".join(lines)) if lines else ""
+
+
+def ingest_pdf_bytes(data: bytes, filename: str, doc_id: Optional[str] = None) -> int:
     try:
         import fitz  # PyMuPDF
     except ImportError as exc:
@@ -434,15 +466,23 @@ def ingest_pdf_bytes(data: bytes, filename: str) -> int:
     chunks: list[dict[str, Any]] = []
     for i, page in enumerate(doc, start=1):
         text = page.get_text("text") or ""
+        links = extract_page_links(page)
+        if links:
+            text = f"{text.rstrip()}\n\n{links}"
         chunks.extend(chunk_text(text, source=filename, page=i))
-    return upsert_chunks(chunks)
+    return upsert_chunks(chunks, doc_id=doc_id)
 
 
-def save_upload(filename: str, data: bytes) -> Path:
+def save_upload(filename: str, data: bytes, doc_id: Optional[str] = None) -> Path:
+    """Keep a copy of the original file. The client's filename is untrusted: use only its
+    final path component, never a directory the client chose."""
     settings = get_settings()
-    folder = Path(settings.upload_dir)
+    folder = Path(settings.upload_dir).resolve()
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / filename
+    safe = re.sub(r"[^A-Za-z0-9._() \-]", "_", Path(filename.replace("\\", "/")).name).strip(" .") or "upload"
+    path = (folder / (f"{doc_id}_{safe}" if doc_id else safe)).resolve()
+    if path.parent != folder:
+        raise ValueError("invalid upload path")
     path.write_bytes(data)
     return path
 
@@ -492,7 +532,7 @@ def get_active_parser_name() -> str:
     return "pymupdf"
 
 
-def ingest_file(filename: str, data: bytes) -> IngestResult:
+def ingest_file(filename: str, data: bytes, doc_id: Optional[str] = None) -> IngestResult:
     lower = filename.lower()
     if lower.endswith(".pdf"):
         parser_name = get_active_parser_name()
@@ -500,7 +540,7 @@ def ingest_file(filename: str, data: bytes) -> IngestResult:
             try:
                 from app.services.docling_parser import ingest_pdf_with_docling
 
-                count, tables, charts = ingest_pdf_with_docling(data, filename)
+                count, tables, charts = ingest_pdf_with_docling(data, filename, doc_id=doc_id)
                 logger.info(
                     "[ingest] Ingested %s with IBM Docling: %d chunks, %d tables, %d charts",
                     filename,
@@ -520,7 +560,7 @@ def ingest_file(filename: str, data: bytes) -> IngestResult:
                     filename,
                     exc,
                 )
-                count = ingest_pdf_bytes(data, filename)
+                count = ingest_pdf_bytes(data, filename, doc_id=doc_id)
                 return IngestResult(
                     chunkCount=count,
                     parserUsed="pymupdf (fallback)",
@@ -528,7 +568,7 @@ def ingest_file(filename: str, data: bytes) -> IngestResult:
                     chartsCount=0,
                 )
         else:
-            count = ingest_pdf_bytes(data, filename)
+            count = ingest_pdf_bytes(data, filename, doc_id=doc_id)
             return IngestResult(
                 chunkCount=count,
                 parserUsed="pymupdf",
@@ -537,7 +577,7 @@ def ingest_file(filename: str, data: bytes) -> IngestResult:
             )
 
     text = data.decode("utf-8", errors="ignore")
-    count = ingest_plaintext(text, filename)
+    count = ingest_plaintext(text, filename, doc_id=doc_id)
     return IngestResult(
         chunkCount=count,
         parserUsed="plaintext",

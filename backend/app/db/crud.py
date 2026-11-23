@@ -5,10 +5,10 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session, selectinload
 
-from app.db.models import ChatRow, DocumentRow, MessageRow, UserRow
+from app.db.models import ChatDocumentRow, ChatRow, DocumentRow, MessageRow, UserRow
 from app.models.schemas import ChatSummary, Message, UserPreferences, UserProfile
 
 
@@ -173,6 +173,8 @@ def update_chat(
 
 
 def delete_chat(db: Session, chat: ChatRow) -> None:
+    # Attachments are links only: the documents themselves stay in the user's library.
+    db.execute(delete(ChatDocumentRow).where(ChatDocumentRow.chat_id == chat.id))
     db.delete(chat)
     db.commit()
 
@@ -255,6 +257,115 @@ def record_document(db: Session, user_id: str, filename: str, chunk_count: int) 
     return row
 
 
+def get_document(db: Session, user_id: str, document_id: str) -> Optional[DocumentRow]:
+    stmt = select(DocumentRow).where(DocumentRow.id == document_id, DocumentRow.user_id == user_id)
+    return db.scalars(stmt).first()
+
+
+def get_document_by_filename(db: Session, user_id: str, filename: str) -> Optional[DocumentRow]:
+    stmt = (
+        select(DocumentRow)
+        .where(DocumentRow.user_id == user_id, DocumentRow.filename == filename)
+        .order_by(DocumentRow.created_at.desc())
+    )
+    return db.scalars(stmt).first()
+
+
+def replace_document_links(db: Session, old_id: str, new_id: str) -> None:
+    """Point every chat attachment of an old upload at its replacement (keeps enabled flags)."""
+    db.execute(
+        update(ChatDocumentRow).where(ChatDocumentRow.document_id == old_id).values(document_id=new_id)
+    )
+    db.commit()
+
+
+def update_document(db: Session, doc: DocumentRow, *, chunk_count: int, touch: bool = False) -> DocumentRow:
+    doc.chunk_count = chunk_count
+    if touch:
+        doc.created_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(doc)
+    return doc
+
+
+def delete_document_row(db: Session, doc: DocumentRow) -> None:
+    db.execute(delete(ChatDocumentRow).where(ChatDocumentRow.document_id == doc.id))
+    db.delete(doc)
+    db.commit()
+
+
+# ---------------------------------------------------------------------------
+# Files attached to a chat (the retrieval scope)
+# ---------------------------------------------------------------------------
+
+def _doc_to_dict(doc: DocumentRow, enabled: Optional[bool] = None) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "id": doc.id,
+        "filename": doc.filename,
+        "chunkCount": doc.chunk_count,
+        "createdAt": _iso(doc.created_at),
+    }
+    if enabled is not None:
+        out["enabled"] = enabled
+    return out
+
+
+def list_chat_documents(db: Session, user_id: str, chat_id: str) -> list[dict[str, Any]]:
+    stmt = (
+        select(DocumentRow, ChatDocumentRow.enabled)
+        .join(ChatDocumentRow, ChatDocumentRow.document_id == DocumentRow.id)
+        .where(ChatDocumentRow.chat_id == chat_id, DocumentRow.user_id == user_id)
+        .order_by(ChatDocumentRow.created_at)
+    )
+    return [_doc_to_dict(doc, bool(enabled)) for doc, enabled in db.execute(stmt).all()]
+
+
+def attach_document(db: Session, chat: ChatRow, doc: DocumentRow, enabled: bool = True) -> None:
+    link = db.get(ChatDocumentRow, (chat.id, doc.id))
+    if link is None:
+        db.add(ChatDocumentRow(chat_id=chat.id, document_id=doc.id, enabled=enabled))
+    else:
+        link.enabled = enabled
+    db.commit()
+
+
+def set_chat_document_enabled(db: Session, chat: ChatRow, document_id: str, enabled: bool) -> bool:
+    link = db.get(ChatDocumentRow, (chat.id, document_id))
+    if link is None:
+        return False
+    link.enabled = enabled
+    db.commit()
+    return True
+
+
+def detach_document(db: Session, chat: ChatRow, document_id: str) -> bool:
+    link = db.get(ChatDocumentRow, (chat.id, document_id))
+    if link is None:
+        return False
+    db.delete(link)
+    db.commit()
+    return True
+
+
+def resolve_scope(db: Session, user_id: str, chat_id: str) -> tuple[Optional[list[str]], str]:
+    """Which documents may a question in this chat be answered from?
+
+    Returns (doc_ids, mode). Decided on the server from stored data, never from the request.
+      * "selected": the chat's enabled attachments only
+      * "library":  no enabled attachment -> all of the user's own uploads
+      * "all":      the user has no uploads at all -> unrestricted (demo corpus)
+    """
+    enabled_ids = [
+        d["id"] for d in list_chat_documents(db, user_id, chat_id) if d.get("enabled")
+    ]
+    if enabled_ids:
+        return enabled_ids, "selected"
+    library = [d["id"] for d in list_documents(db, user_id)]
+    if library:
+        return library, "library"
+    return None, "all"
+
+
 def list_documents(db: Session, user_id: Optional[str] = None) -> list[dict[str, Any]]:
     stmt = select(DocumentRow).order_by(DocumentRow.created_at.desc())
     if user_id:
@@ -284,6 +395,7 @@ def delete_user_data(db: Session, row: UserRow) -> None:
     Corpus chunks in Chroma are global (not per-user), so they are not removed here.
     """
     chat_ids = select(ChatRow.id).where(ChatRow.user_id == row.id)
+    db.execute(delete(ChatDocumentRow).where(ChatDocumentRow.chat_id.in_(chat_ids)))
     db.execute(delete(MessageRow).where(MessageRow.chat_id.in_(chat_ids)))
     db.execute(delete(ChatRow).where(ChatRow.user_id == row.id))
     db.execute(delete(DocumentRow).where(DocumentRow.user_id == row.id))

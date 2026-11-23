@@ -56,6 +56,10 @@ class PatchChatBody(BaseModel):
     archived: Optional[bool] = None
 
 
+class PatchChatDocumentBody(BaseModel):
+    enabled: bool
+
+
 class SendMessageBody(BaseModel):
     content: str
     verificationStrictness: Optional[str] = None

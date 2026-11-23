@@ -71,6 +71,28 @@ def get_collection(force_reload: bool = False):
     return _collection
 
 
+def _raise_dimension_mismatch(cause: Exception) -> None:
+    """In strict mode a vector-size mismatch is an error, never a reason to wipe the index.
+
+    The non-strict path resets the collection (deleting every indexed chunk) to keep a demo
+    running. An evaluation or production run must refuse instead.
+    """
+    settings = get_settings()
+    if not settings.require_embeddings:
+        return
+    from app.errors import EmbeddingDimensionMismatch
+
+    raise EmbeddingDimensionMismatch(
+        "The vector index was built with a different embedding model than the one now configured "
+        f"('{settings.embedding_model}'). Strict mode will not reset the collection or mix vector sizes.",
+        hint=(
+            "Point CHROMA_PATH / EVAL_DATA_DIR at an empty folder and re-ingest your documents with the "
+            "current EMBEDDING_MODEL, or restore the model the index was built with."
+        ),
+        cause=cause,
+    ) from cause
+
+
 def reset_collection():
     """Reset and re-create collection if dimensionality changes (e.g. 384 -> 1024)."""
     global _collection, _chroma_client
@@ -109,23 +131,47 @@ def chunk_id(source: str, page: Optional[int], text: str) -> str:
     return "chk-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
 
 
-def upsert_chunks(chunks: list[dict[str, Any]]) -> int:
+# ---------------------------------------------------------------------------
+# Document scoping
+# ---------------------------------------------------------------------------
+# Every chunk of an uploaded document carries `doc_id`. A query is restricted to a
+# list of document ids, so "answer from my résumé" can never be satisfied from
+# another file in the same collection. `doc_ids=None` means "no restriction".
+
+def doc_filter(doc_ids: Optional[list[str]]) -> Optional[dict[str, Any]]:
+    """Chroma `where` clause for a document scope (None = unrestricted)."""
+    if doc_ids is None:
+        return None
+    ids = sorted({str(d) for d in doc_ids if d})
+    return {"doc_id": {"$in": ids}}
+
+
+def upsert_chunks(chunks: list[dict[str, Any]], doc_id: Optional[str] = None) -> int:
     if not chunks:
         return 0
     col = get_collection()
     texts = [c["text"] for c in chunks]
     embeddings = embed_texts(texts).tolist()
 
+    def _cid(raw: Any) -> str:
+        # Prefix with the document id so identical text in two documents never collides
+        # (re-uploading a file must not steal chunks from another document).
+        return f"{doc_id}.{raw}" if doc_id else str(raw)
+
+    ids = [_cid(c["id"]) for c in chunks]
+
     metadatas: list[dict[str, Any]] = []
     for c in chunks:
         meta: dict[str, Any] = {
             "source": str(c.get("source") or "unknown"),
             "page": int(c.get("page") or 0),
-            "parent_id": str(c.get("parent_id") or c.get("id") or ""),
+            "parent_id": _cid(c.get("parent_id") or c.get("id") or ""),
             "parent_text": str(c.get("parent_text") or c.get("text") or ""),
             "child_index": int(c.get("child_index") or 0),
             "is_child": bool(c.get("is_child", False)),
         }
+        if doc_id:
+            meta["doc_id"] = str(doc_id)
         raw_tbl = c.get("raw_table_json")
         if raw_tbl is None and isinstance(c.get("metadata"), dict):
             raw_tbl = c["metadata"].get("raw_table_json")
@@ -139,32 +185,18 @@ def upsert_chunks(chunks: list[dict[str, Any]]) -> int:
         metadatas.append(meta)
 
     try:
-        col.upsert(
-            ids=[c["id"] for c in chunks],
-            embeddings=embeddings,
-            documents=texts,
-            metadatas=metadatas,
-        )
+        col.upsert(ids=ids, embeddings=embeddings, documents=texts, metadatas=metadatas)
     except Exception as exc:
         err_str = str(exc).lower()
         if "dimension" in err_str:
+            _raise_dimension_mismatch(exc)
             logger.warning("Dimension mismatch during upsert (%s). Auto-resetting Chroma collection...", exc)
             col = reset_collection()
-            col.upsert(
-                ids=[c["id"] for c in chunks],
-                embeddings=embeddings,
-                documents=texts,
-                metadatas=metadatas,
-            )
+            col.upsert(ids=ids, embeddings=embeddings, documents=texts, metadatas=metadatas)
         elif "does not exist" in err_str or "invalid" in err_str:
             logger.warning("Collection was deleted or invalidated (%s). Reloading fresh handle...", exc)
             col = get_collection(force_reload=True)
-            col.upsert(
-                ids=[c["id"] for c in chunks],
-                embeddings=embeddings,
-                documents=texts,
-                metadatas=metadatas,
-            )
+            col.upsert(ids=ids, embeddings=embeddings, documents=texts, metadatas=metadatas)
         else:
             raise exc
 
@@ -172,7 +204,48 @@ def upsert_chunks(chunks: list[dict[str, Any]]) -> int:
     return len(chunks)
 
 
-def query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
+def delete_document_chunks(doc_id: str) -> int:
+    """Remove every chunk belonging to one document. Returns how many were removed."""
+    col = get_collection()
+    ids = col.get(where={"doc_id": str(doc_id)}, include=[]).get("ids") or []
+    if ids:
+        col.delete(ids=ids)
+    _invalidate_downstream_caches()
+    return len(ids)
+
+
+def count_document_chunks(doc_id: str) -> int:
+    ids = get_collection().get(where={"doc_id": str(doc_id)}, include=[]).get("ids") or []
+    return len(ids)
+
+
+def stamp_doc_id(source: str, doc_id: str) -> int:
+    """Back-fill: tag chunks that were stored before per-chunk document ids existed.
+
+    Only touches chunks of `source` that have no doc_id yet. Existing metadata is kept.
+    """
+    col = get_collection()
+    data = col.get(where={"source": source}, include=["metadatas"])
+    ids: list[str] = []
+    metas: list[dict[str, Any]] = []
+    for cid, meta in zip(data.get("ids") or [], data.get("metadatas") or []):
+        meta = dict(meta or {})
+        if meta.get("doc_id"):
+            continue
+        meta["doc_id"] = str(doc_id)
+        ids.append(cid)
+        metas.append(meta)
+    if ids:
+        col.update(ids=ids, metadatas=metas)
+        _invalidate_downstream_caches()
+    return len(ids)
+
+
+def query_chunks(query: str, top_k: int = 12, doc_ids: Optional[list[str]] = None) -> list[dict[str, Any]]:
+    where = doc_filter(doc_ids)
+    if doc_ids is not None and not where["doc_id"]["$in"]:
+        return []  # scoped to an empty set of documents: nothing can match
+
     col = get_collection()
     try:
         total = col.count()
@@ -187,23 +260,25 @@ def query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
     settings = get_settings()
     q_emb = embed_texts([query])[0].tolist()
 
+    def _run(c):
+        kwargs: dict[str, Any] = {
+            "query_embeddings": [q_emb],
+            "n_results": min(top_k, max(1, c.count())),
+            "include": ["documents", "metadatas", "distances"],
+        }
+        if where is not None:
+            kwargs["where"] = where
+        return c.query(**kwargs)
+
     try:
-        result = col.query(
-            query_embeddings=[q_emb],
-            n_results=min(top_k, max(1, total)),
-            include=["documents", "metadatas", "distances"],
-        )
+        result = _run(col)
     except Exception as exc:
         err_str = str(exc).lower()
         if "does not exist" in err_str or "invalid" in err_str:
             logger.warning("Collection does not exist during query (%s). Reloading...", exc)
-            col = get_collection(force_reload=True)
-            result = col.query(
-                query_embeddings=[q_emb],
-                n_results=min(top_k, max(1, col.count())),
-                include=["documents", "metadatas", "distances"],
-            )
+            result = _run(get_collection(force_reload=True))
         elif "dimension" in err_str:
+            _raise_dimension_mismatch(exc)
             logger.warning("Chroma dimension mismatch during query (%s). Resetting collection to align with active model...", exc)
             col = reset_collection()
             if settings.seed_on_startup:
@@ -215,11 +290,7 @@ def query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
                     logger.debug("Auto re-seed failed: %s", seed_exc)
             if col.count() == 0:
                 return []
-            result = col.query(
-                query_embeddings=[q_emb],
-                n_results=min(top_k, max(1, col.count())),
-                include=["documents", "metadatas", "distances"],
-            )
+            result = _run(col)
         else:
             raise exc
 
@@ -251,6 +322,7 @@ def query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
                 "parent_text": parent_text,
                 "child_index": child_index,
                 "is_child": is_child,
+                "doc_id": meta.get("doc_id"),
                 "similarity_score": sim,
                 "raw_table_json": raw_table_json,
                 "metadata": meta,
