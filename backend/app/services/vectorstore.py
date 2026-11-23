@@ -35,17 +35,19 @@ def _invalidate_downstream_caches() -> None:
         pass
 
 
-def get_collection(force_reload: bool = False):
+def get_collection(force_reload: bool = False, collection_name: Optional[str] = None):
     global _collection, _chroma_client
     import chromadb
 
     settings = get_settings()
+    target_name = collection_name or settings.chroma_collection
 
     if not force_reload and _collection is not None:
         try:
-            # Probe that the cached collection UUID is valid in the underlying persistent store
-            _ = _collection.count()
-            return _collection
+            # If target collection matches current cached collection
+            if _collection.name == target_name:
+                _ = _collection.count()
+                return _collection
         except Exception as exc:
             logger.warning("Cached Chroma collection invalidated (%s). Refreshing handle...", exc)
             _collection = None
@@ -54,21 +56,25 @@ def get_collection(force_reload: bool = False):
     try:
         if _chroma_client is None:
             _chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
-        _collection = _chroma_client.get_or_create_collection(
-            name=settings.chroma_collection,
+        col = _chroma_client.get_or_create_collection(
+            name=target_name,
             metadata={"hnsw:space": "cosine"},
             embedding_function=None,
         )
+        if target_name == settings.chroma_collection:
+            _collection = col
+        return col
     except Exception as exc:
         logger.warning("Error fetching collection (%s). Forcing clean client reconnect...", exc)
         _chroma_client = chromadb.PersistentClient(path=settings.chroma_path)
-        _collection = _chroma_client.get_or_create_collection(
-            name=settings.chroma_collection,
+        col = _chroma_client.get_or_create_collection(
+            name=target_name,
             metadata={"hnsw:space": "cosine"},
             embedding_function=None,
         )
-
-    return _collection
+        if target_name == settings.chroma_collection:
+            _collection = col
+        return col
 
 
 def reset_collection():
@@ -109,10 +115,10 @@ def chunk_id(source: str, page: Optional[int], text: str) -> str:
     return "chk-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
 
 
-def upsert_chunks(chunks: list[dict[str, Any]]) -> int:
+def upsert_chunks(chunks: list[dict[str, Any]], collection_name: Optional[str] = None) -> int:
     if not chunks:
         return 0
-    col = get_collection()
+    col = get_collection(collection_name=collection_name)
     texts = [c["text"] for c in chunks]
     embeddings = embed_texts(texts).tolist()
 
@@ -172,13 +178,13 @@ def upsert_chunks(chunks: list[dict[str, Any]]) -> int:
     return len(chunks)
 
 
-def query_chunks(query: str, top_k: int = 12) -> list[dict[str, Any]]:
-    col = get_collection()
+def query_chunks(query: str, top_k: int = 12, collection_name: Optional[str] = None) -> list[dict[str, Any]]:
+    col = get_collection(collection_name=collection_name)
     try:
         total = col.count()
     except Exception as exc:
         logger.warning("Stale collection in query_chunks (%s). Forcing reload...", exc)
-        col = get_collection(force_reload=True)
+        col = get_collection(force_reload=True, collection_name=collection_name)
         total = col.count()
 
     if total == 0:
